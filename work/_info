@@ -10,24 +10,24 @@ z2
 cModel Technology
 d/home/ali
 vALU
-Z0 !s110 1730827526
+Z0 !s110 1730830847
 !i10b 1
 !s100 koKUa]VoHnDMGDLOX91gb2
 Z1 !s11b Dg1SIo80bB@j0V0VzS_@n1
 I8W:jNA4GD::25E6;:3a=G2
 Z2 VDg1SIo80bB@j0V0VzS_@n1
 Z3 d/home/ali/Documents/fum/architecture-lab/mips
-Z4 w1730749048
-Z5 8/home/ali/Documents/fum/architecture-lab/mips/alu.v
-Z6 F/home/ali/Documents/fum/architecture-lab/mips/alu.v
-Falu_operation_encodings.v
-!i122 47
+w1730829029
+Z4 8/home/ali/Documents/fum/architecture-lab/mips/alu.v
+Z5 F/home/ali/Documents/fum/architecture-lab/mips/alu.v
+Z6 Falu_operation_encodings.v
+!i122 137
 L0 2 28
 Z7 OV;L;2020.1;71
 r1
 !s85 0
 31
-Z8 !s108 1730827526.000000
+Z8 !s108 1730830847.000000
 Z9 !s107 alu_operation_encodings.v|/home/ali/Documents/fum/architecture-lab/mips/alu.v|
 Z10 !s90 -reportprogress|300|-work|work|-stats=none|/home/ali/Documents/fum/architecture-lab/mips/alu.v|
 !i113 1
@@ -35,102 +35,200 @@ Z11 o-work work
 Z12 tCvgOpt 0
 n@a@l@u
 vALU_tb
-R0
+Z13 !s110 1730828373
 !i10b 1
 !s100 M32AK4OY?O7_?7>X`KBLS2
 R1
 ICeedjzaS]N:Ak5YPB6i;`1
 R2
 R3
+w1730749048
 R4
 R5
-R6
-!i122 47
+!i122 51
 L0 26 67
 R7
 r1
 !s85 0
 31
-R8
+!s108 1730828372.000000
 R9
 R10
 !i113 1
 R11
 R12
 n@a@l@u_tb
-vInstruction_decoder
-R0
+vCLK
+!s110 1730830484
 !i10b 1
-!s100 661>SJ1UZ33CMXWbe_SK?1
+!s100 g9^5[Me`4WLVJ@TPEj^@P1
 R1
-I1`_SzGLRa0:<Ve9VYLjE50
+Iole4HHan]_I5ERP^8L;eZ3
 R2
 R3
-w1730827525
-8/home/ali/Documents/fum/architecture-lab/mips/instruction_decoder.v
-F/home/ali/Documents/fum/architecture-lab/mips/instruction_decoder.v
-Finstruction_opcodes.v
-!i122 49
-L0 1 87
+w1730830481
+Z14 8/home/ali/Documents/fum/architecture-lab/mips/clock.v
+Z15 F/home/ali/Documents/fum/architecture-lab/mips/clock.v
+!i122 113
+L0 3 8
+R7
+r1
+!s85 0
+31
+!s108 1730830484.000000
+Z16 !s107 /home/ali/Documents/fum/architecture-lab/mips/clock.v|
+Z17 !s90 -reportprogress|300|-work|work|-stats=none|/home/ali/Documents/fum/architecture-lab/mips/clock.v|
+!i113 1
+R11
+R12
+n@c@l@k
+vClock
+R0
+!i10b 1
+!s100 Y>E5N1R4W]?Gfnz:32A?g1
+R1
+IV=UX4Y8ZVZ_DVBE[5eo490
+R2
+R3
+w1730830567
+R14
+R15
+!i122 141
+L0 3 10
 R7
 r1
 !s85 0
 31
 R8
-!s107 instruction_opcodes.v|/home/ali/Documents/fum/architecture-lab/mips/instruction_decoder.v|
+R16
+R17
+!i113 1
+R11
+R12
+n@clock
+vInstruction_decoder
+R0
+!i10b 1
+!s100 EcaWF?>VFBbo4XZK<HdAP2
+R1
+IbT7=kGNCIM>DGl9=0@53e1
+R2
+R3
+w1730828363
+8/home/ali/Documents/fum/architecture-lab/mips/instruction_decoder.v
+F/home/ali/Documents/fum/architecture-lab/mips/instruction_decoder.v
+Finstruction_opcodes.v
+Ffunction_encodings.v
+R6
+!i122 139
+L0 1 123
+R7
+r1
+!s85 0
+31
+R8
+!s107 alu_operation_encodings.v|function_encodings.v|instruction_opcodes.v|/home/ali/Documents/fum/architecture-lab/mips/instruction_decoder.v|
 !s90 -reportprogress|300|-work|work|-stats=none|/home/ali/Documents/fum/architecture-lab/mips/instruction_decoder.v|
 !i113 1
 R11
 R12
 n@instruction_decoder
-vMemory
+vInstruction_memory
 R0
 !i10b 1
-!s100 ;L9GN`UjF9Sf5<]CT4RIH3
+!s100 B2aazUbFJA2ZQ18D6J7X@1
 R1
-IS8ZZ07BTldORVhKznjDnO1
+IB<fkINc5Li<I@f^_Ulzdl2
 R2
 R3
-Z13 w1730822941
-Z14 8/home/ali/Documents/fum/architecture-lab/mips/memory.v
-Z15 F/home/ali/Documents/fum/architecture-lab/mips/memory.v
-!i122 48
-Z16 L0 3 24
+w1730830340
+8/home/ali/Documents/fum/architecture-lab/mips/instruction_memory.v
+F/home/ali/Documents/fum/architecture-lab/mips/instruction_memory.v
+!i122 142
+L0 1 16
 R7
 r1
 !s85 0
 31
 R8
-Z17 !s107 /home/ali/Documents/fum/architecture-lab/mips/memory.v|
-Z18 !s90 -reportprogress|300|-work|work|-stats=none|/home/ali/Documents/fum/architecture-lab/mips/memory.v|
+!s107 /home/ali/Documents/fum/architecture-lab/mips/instruction_memory.v|
+!s90 -reportprogress|300|-work|work|-stats=none|/home/ali/Documents/fum/architecture-lab/mips/instruction_memory.v|
+!i113 1
+R11
+R12
+n@instruction_memory
+vMemory
+R0
+!i10b 1
+!s100 D1lWoNP8jc8anZo6_YHXY2
+R1
+I]S_2VCVPGDOJ8ldog7>z12
+R2
+R3
+w1730830448
+Z18 8/home/ali/Documents/fum/architecture-lab/mips/memory.v
+Z19 F/home/ali/Documents/fum/architecture-lab/mips/memory.v
+!i122 138
+L0 1 29
+R7
+r1
+!s85 0
+31
+R8
+Z20 !s107 /home/ali/Documents/fum/architecture-lab/mips/memory.v|
+Z21 !s90 -reportprogress|300|-work|work|-stats=none|/home/ali/Documents/fum/architecture-lab/mips/memory.v|
 !i113 1
 R11
 R12
 n@memory
 vMemory_tb
-R0
+R13
 !i10b 1
 !s100 BiT^THD^4nD84cj<WNT<E0
 R1
 I1_HZoAF=A3LMoj9BWi`Fh2
 R2
 R3
-R13
-R14
-R15
-!i122 48
+w1730822941
+R18
+R19
+!i122 52
 L0 28 88
 R7
 r1
 !s85 0
 31
-R8
-R17
-R18
+!s108 1730828373.000000
+R20
+R21
 !i113 1
 R11
 R12
 n@memory_tb
+vMIPS
+R0
+!i10b 1
+!s100 NF_c[cBTHiLAkK7Tm4ml;2
+R1
+IUe0`nQe;[V7UCEISMUzW@0
+R2
+R3
+w1730830787
+8/home/ali/Documents/fum/architecture-lab/mips/mips.v
+F/home/ali/Documents/fum/architecture-lab/mips/mips.v
+!i122 140
+L0 3 26
+R7
+r1
+!s85 0
+31
+R8
+!s107 /home/ali/Documents/fum/architecture-lab/mips/mips.v|
+!s90 -reportprogress|300|-work|work|-stats=none|/home/ali/Documents/fum/architecture-lab/mips/mips.v|
+!i113 1
+R11
+R12
+n@m@i@p@s
 vRegister_file
 R0
 !i10b 1
@@ -139,18 +237,18 @@ R1
 IoToXN;ZF>lJn4Z5e82V`T0
 R2
 R3
-Z19 w1730727726
-Z20 8/home/ali/Documents/fum/architecture-lab/mips/register_file.v
-Z21 F/home/ali/Documents/fum/architecture-lab/mips/register_file.v
-!i122 46
-R16
+Z22 w1730727726
+Z23 8/home/ali/Documents/fum/architecture-lab/mips/register_file.v
+Z24 F/home/ali/Documents/fum/architecture-lab/mips/register_file.v
+!i122 136
+L0 3 24
 R7
 r1
 !s85 0
 31
 R8
-Z22 !s107 /home/ali/Documents/fum/architecture-lab/mips/register_file.v|
-Z23 !s90 -reportprogress|300|-work|work|-stats=none|/home/ali/Documents/fum/architecture-lab/mips/register_file.v|
+Z25 !s107 /home/ali/Documents/fum/architecture-lab/mips/register_file.v|
+Z26 !s90 -reportprogress|300|-work|work|-stats=none|/home/ali/Documents/fum/architecture-lab/mips/register_file.v|
 !i113 1
 R11
 R12
@@ -163,18 +261,18 @@ R1
 I>]:V6ecBeHRZ2EIQ2hOd02
 R2
 R3
-R19
-R20
-R21
-!i122 46
+R22
+R23
+R24
+!i122 136
 L0 28 67
 R7
 r1
 !s85 0
 31
 R8
-R22
-R23
+R25
+R26
 !i113 1
 R11
 R12
