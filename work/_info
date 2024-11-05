@@ -1,0 +1,156 @@
+m255
+K4
+z2
+!s11f MIXED_VERSIONS
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+d/home/ali
+vALU
+Z0 !s110 1730752444
+!i10b 1
+!s100 koKUa]VoHnDMGDLOX91gb2
+Z1 !s11b Dg1SIo80bB@j0V0VzS_@n1
+I8W:jNA4GD::25E6;:3a=G2
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+Z3 d/home/ali/Documents/fum/architecture-lab/mips
+Z4 w1730749048
+Z5 8/home/ali/Documents/fum/architecture-lab/mips/alu.v
+Z6 F/home/ali/Documents/fum/architecture-lab/mips/alu.v
+Falu_operation_encodings.v
+!i122 41
+L0 2 28
+Z7 OV;L;2020.1;71
+r1
+!s85 0
+31
+Z8 !s108 1730752444.000000
+Z9 !s107 alu_operation_encodings.v|/home/ali/Documents/fum/architecture-lab/mips/alu.v|
+Z10 !s90 -reportprogress|300|-work|work|-stats=none|/home/ali/Documents/fum/architecture-lab/mips/alu.v|
+!i113 1
+Z11 o-work work
+Z12 tCvgOpt 0
+n@a@l@u
+vALU_tb
+R0
+!i10b 1
+!s100 M32AK4OY?O7_?7>X`KBLS2
+R1
+ICeedjzaS]N:Ak5YPB6i;`1
+R2
+R3
+R4
+R5
+R6
+!i122 41
+L0 26 67
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 1
+R11
+R12
+n@a@l@u_tb
+vMemory
+R0
+!i10b 1
+!s100 ;L9GN`UjF9Sf5<]CT4RIH3
+R1
+IS8ZZ07BTldORVhKznjDnO1
+R2
+R3
+Z13 w1730752441
+Z14 8/home/ali/Documents/fum/architecture-lab/mips/memory.v
+Z15 F/home/ali/Documents/fum/architecture-lab/mips/memory.v
+!i122 42
+Z16 L0 3 24
+R7
+r1
+!s85 0
+31
+R8
+!s107 /home/ali/Documents/fum/architecture-lab/mips/memory.v|
+Z17 !s90 -reportprogress|300|-work|work|-stats=none|/home/ali/Documents/fum/architecture-lab/mips/memory.v|
+!i113 1
+R11
+R12
+n@memory
+vMemory_tb
+R0
+!i10b 1
+!s100 BiT^THD^4nD84cj<WNT<E0
+R1
+I1_HZoAF=A3LMoj9BWi`Fh2
+R2
+R3
+R13
+R14
+R15
+!i122 42
+L0 28 88
+R7
+r1
+!s85 0
+31
+R8
+Z18 !s107 /home/ali/Documents/fum/architecture-lab/mips/memory.v|
+R17
+!i113 1
+R11
+R12
+n@memory_tb
+vRegister_file
+R0
+!i10b 1
+!s100 [Ol;YnjIO<RcKE[3J9aVB3
+R1
+IoToXN;ZF>lJn4Z5e82V`T0
+R2
+R3
+Z19 w1730727726
+Z20 8/home/ali/Documents/fum/architecture-lab/mips/register_file.v
+Z21 F/home/ali/Documents/fum/architecture-lab/mips/register_file.v
+!i122 40
+R16
+R7
+r1
+!s85 0
+31
+R8
+Z22 !s107 /home/ali/Documents/fum/architecture-lab/mips/register_file.v|
+Z23 !s90 -reportprogress|300|-work|work|-stats=none|/home/ali/Documents/fum/architecture-lab/mips/register_file.v|
+!i113 1
+R11
+R12
+n@register_file
+vRegister_file_tb
+R0
+!i10b 1
+!s100 a]9EgM8Al;R]05S65>X:T2
+R1
+I>]:V6ecBeHRZ2EIQ2hOd02
+R2
+R3
+R19
+R20
+R21
+!i122 40
+L0 28 67
+R7
+r1
+!s85 0
+31
+R8
+R22
+R23
+!i113 1
+R11
+R12
+n@register_file_tb
