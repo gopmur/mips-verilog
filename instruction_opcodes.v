@@ -16,7 +16,6 @@ parameter OPCODE_LLO = 6'b011000;
 parameter OPCODE_LHI = 6'b011001;
 parameter OPCODE_TRAP = 6'b011010;
 parameter OPCODE_LB = 6'b100000;
-parameter OPCODE_LH = 6'b100000;
 parameter OPCODE_LH = 6'b100001;
 parameter OPCODE_LW = 6'b100011;
 parameter OPCODE_LBU = 6'b100100;

@@ -1,0 +1,10 @@
+# Compile of register_file.v was successful.
+# Compile of alu.v was successful.
+# Compile of memory.v was successful.
+# Compile of instruction_decoder.v failed with 1 errors.
+# 4 compiles, 1 failed with 1 error.
+# Compile of register_file.v was successful.
+# Compile of alu.v was successful.
+# Compile of memory.v was successful.
+# Compile of instruction_decoder.v was successful.
+# 4 compiles, 0 failed with no errors.
