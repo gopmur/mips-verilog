@@ -26,6 +26,9 @@ module Instruction_decoder(instruction,
     output [25:0] immediate_j;
     output [2:0] alu_op;
     
+    wire [5:0] opcode;
+    wire [5:0] func;
+    
     assign opcode       = instruction[31:26];
     assign s_reg        = instruction[25:21];
     assign t_reg        = instruction[20:16];
