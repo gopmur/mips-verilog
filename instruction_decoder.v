@@ -8,11 +8,11 @@ module Instruction_decoder(instruction,
                            shift_amount,
                            immediate_i,
                            immediate_j,
-                           alu_op);
+                           func,
+                           opcode
+                           );
     
     `include "instruction_opcodes.v"
-    `include "function_encodings.v"
-    `include "alu_operation_encodings.v"
     
     input [31:0] instruction;
     output is_r;
@@ -24,10 +24,8 @@ module Instruction_decoder(instruction,
     output [4:0] shift_amount;
     output [15:0] immediate_i;
     output [25:0] immediate_j;
-    output [2:0] alu_op;
-    
-    wire [5:0] opcode;
-    wire [5:0] func;
+    output [5:0] func;
+    output [5:0] opcode;
     
     assign opcode       = instruction[31:26];
     assign s_reg        = instruction[25:21];
@@ -63,9 +61,5 @@ module Instruction_decoder(instruction,
     opcode == OPCODE_SW;
     
     assign is_j = opcode == OPCODE_J || opcode == OPCODE_JAL || opcode == OPCODE_TRAP;
-    
-    assign alu_op = 
-    opcode == OPCODE_ADDI || opcode == OPCODE_ADDIU || opcode == OPCODE_R_TYPE && (func == FUNC_ADD || func == FUNC_ADD) ? ALU_OP_ADD :
-    opcode == OPCODE_R_TYPE && (func == FUNC_SUB || func == FUNC_SUBU) ? ALU_OP_SUB :
-    ALU_OP_ADD;
+        
 endmodule

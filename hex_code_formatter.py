@@ -19,7 +19,7 @@ if __name__ == "__main__":
     if len(instruction) != 8:
       print("Invalid format")
       exit(1)
-    formatted_instructions.append(" ".join([instruction[i] + instruction[i + 1] for i in range(4)]))
+    formatted_instructions.append(" ".join([instruction[2*i] + instruction[2*i + 1] for i in range(4)]))
   
   code_file.close()
   code_file = open(path_to_code, "tw")  

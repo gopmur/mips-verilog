@@ -3,19 +3,8 @@
 module MIPS();
     
     reg [31:0] program_counter;
-    
     wire [31:0] instruction_bus;
-    wire [31:0] data_bus;
-    wire [31:0] address_bus;
-    
     wire clock_signal;
-    
-    Clock clock(.clock_signal(clock_signal));
-    
-    Instruction_memory instruction_memory(
-    .address(program_counter),
-    .data_out(instruction_bus)
-    );
     
     wire is_r;
     wire is_i;
@@ -26,7 +15,21 @@ module MIPS();
     wire [4:0] shift_amount;
     wire [15:0] immediate_i;
     wire [25:0] immediate_j;
+    wire [5:0] func;
+    wire [5:0] opcode;
     wire [2:0] alu_op;
+
+    wire [31:0] alu_out;
+    
+    wire [31:0] register_out1;
+    wire [31:0] register_out2;
+    
+    Clock clock(.clock_signal(clock_signal));
+    
+    Instruction_memory instruction_memory(
+    .address(program_counter),
+    .data_out(instruction_bus)
+    );
     
     Instruction_decoder instruction_decoder(
     .instruction(instruction_bus),
@@ -39,7 +42,35 @@ module MIPS();
     .shift_amount(shift_amount),
     .immediate_i(immediate_i),
     .immediate_j(immediate_j),
+    .func(func),
+    .opcode(opcode)
+    );
+    
+    Control_unit control_unit(
+    .is_r(is_r),
+    .is_i(is_i),
+    .is_j(is_j),
+    .opcode(opcode),
+    .func(func),
     .alu_op(alu_op)
+    );
+    
+    Register_file register_file(
+    .read_register1(s_reg),
+    .read_register2(t_reg),
+    .write_register(d_reg),
+    .write_data(alu_out),
+    .reg_write(1),
+    .read_data1(register_out1),
+    .read_data2(register_out2),
+    .clk(clock_signal)
+    );
+    
+    ALU alu(
+    .in1(register_out1),
+    .in2(register_out2),
+    .op(alu_op),
+    .out(alu_out)
     );
     
     initial begin
