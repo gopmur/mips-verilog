@@ -26,19 +26,19 @@ Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 
 Top level modules:
 	Control_unit
 
-} {} {}} /home/ali/Documents/fum/architecture-lab/mips/register_file.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/register_file.v
-Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
--- Compiling module Register_file
-
-Top level modules:
-	Register_file
-
 } {} {}} /home/ali/Documents/fum/architecture-lab/mips/clock.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/clock.v
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
 -- Compiling module Clock
 
 Top level modules:
 	Clock
+
+} {} {}} /home/ali/Documents/fum/architecture-lab/mips/mips.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/mips.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module MIPS
+
+Top level modules:
+	MIPS
 
 } {} {}} /home/ali/Documents/fum/architecture-lab/mips/memory.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/memory.v
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
