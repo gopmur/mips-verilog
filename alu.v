@@ -18,6 +18,10 @@ module ALU(in1,
     op == ALU_OP_NOR ? ~(in1 | in2) :
     op == ALU_OP_OR ? in1 | in2 :
     op == ALU_OP_XOR ? in1 ^ in2 :
+    op == ALU_OP_AND ? in1 & in2 :
+    op == ALU_OP_SLL ? in1 << in2 :
+    op == ALU_OP_SRA ? in1 >> in2 :
+    op == ALU_OP_SRL ? in1 >>> in2 :
     32'bz;
     
 endmodule

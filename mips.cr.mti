@@ -1,11 +1,4 @@
-/home/ali/Documents/fum/architecture-lab/mips/alu.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/alu.v
-Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
--- Compiling module ALU
-
-Top level modules:
-	ALU
-
-} {} {}} /home/ali/Documents/fum/architecture-lab/mips/instruction_memory.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/instruction_memory.v
+/home/ali/Documents/fum/architecture-lab/mips/instruction_memory.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/instruction_memory.v
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
 -- Compiling module Instruction_memory
 
@@ -19,12 +12,18 @@ Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 
 Top level modules:
 	Instruction_decoder
 
-} {} {}} /home/ali/Documents/fum/architecture-lab/mips/control_unit.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/control_unit.v
+} {} {}} /home/ali/Documents/fum/architecture-lab/mips/control_unit.v {0 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/control_unit.v
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
 -- Compiling module Control_unit
+** Error: /home/ali/Documents/fum/architecture-lab/mips/control_unit.v(33): (vlog-2730) Undefined variable: 'ALU_OP_AND'.
+** Error: /home/ali/Documents/fum/architecture-lab/mips/control_unit.v(59): (vlog-2730) Undefined variable: 'ALU_OP_MULT'.
+
+} {4.0 6.0} {}} /home/ali/Documents/fum/architecture-lab/mips/register_file.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/register_file.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module Register_file
 
 Top level modules:
-	Control_unit
+	Register_file
 
 } {} {}} /home/ali/Documents/fum/architecture-lab/mips/clock.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/clock.v
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020

@@ -17,7 +17,7 @@ module MIPS();
     wire [25:0] immediate_j;
     wire [5:0] func;
     wire [5:0] opcode;
-    wire [2:0] alu_op;
+    wire [3:0] alu_op;
 
     wire [31:0] alu_out;
     
@@ -45,7 +45,7 @@ module MIPS();
     .func(func),
     .opcode(opcode)
     );
-    
+        
     Control_unit control_unit(
     .is_r(is_r),
     .is_i(is_i),
@@ -58,7 +58,7 @@ module MIPS();
     Register_file register_file(
     .read_register1(s_reg),
     .read_register2(t_reg),
-    .write_register(d_reg),
+    .write_register(is_i ? t_reg : d_reg),
     .write_data(alu_out),
     .reg_write(1),
     .read_data1(register_out1),
@@ -66,9 +66,11 @@ module MIPS();
     .clk(clock_signal)
     );
     
+    wire [31:0] immediate_alu_in = {{16{immediate_i[15]}}, immediate_i};
+
     ALU alu(
     .in1(register_out1),
-    .in2(register_out2),
+    .in2(is_i ? immediate_alu_in : register_out2),
     .op(alu_op),
     .out(alu_out)
     );
