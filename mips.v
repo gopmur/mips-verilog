@@ -19,12 +19,21 @@ module MIPS();
     wire [5:0] opcode;
     wire [3:0] alu_op;
     wire reg_write;
+    wire is_nop;
     
     wire [31:0] alu_out;
+    wire alu_zero;
+    wire alu_neg;
+    wire take_branch;
+    wire is_branch;
+    wire is_branch_z;
     
     wire [31:0] register_out1;
     wire [31:0] register_out2;
+    wire [31:0] next_pc = program_counter + 32'd4;
     
+    assign is_nop = instruction_bus == 32'b0;
+
     Clock clock(.clock_signal(clock_signal));
     
     Instruction_memory instruction_memory(
@@ -48,13 +57,16 @@ module MIPS();
     );
     
     Control_unit control_unit(
+    .is_nop(is_nop),
     .is_r(is_r),
     .is_i(is_i),
     .is_j(is_j),
     .opcode(opcode),
     .func(func),
     .alu_op(alu_op),
-    .reg_write(reg_write)
+    .reg_write(reg_write),
+    .is_branch(is_branch),
+    .is_branch_z(is_branch_z)
     );
     
     Register_file register_file(
@@ -68,13 +80,29 @@ module MIPS();
     .clk(clock_signal)
     );
     
-    wire [31:0] immediate_alu_in = {{16{immediate_i[15]}}, immediate_i};
-    
+    wire [31:0] sign_extended_immediate_i = {{16{immediate_i[15]}}, immediate_i};
+
+    wire [31:0] alu_in2 = 
+    is_branch_z ? 1'b0 :
+    is_branch ? register_out2 :
+    is_i ? sign_extended_immediate_i : 
+    register_out2;
+
     ALU alu(
+    // this is always s reg
     .in1(register_out1),
-    .in2(is_i ? immediate_alu_in : register_out2),
+    .in2(alu_in2),
     .op(alu_op),
-    .out(alu_out)
+    .out(alu_out),
+    .zero(alu_zero),
+    .neg(alu_neg)
+    );
+    
+    Branch_control_unit branch_control_unit(
+    .opcode(opcode),
+    .zero(alu_zero),
+    .neg(alu_neg),
+    .take_branch(take_branch)
     );
     
     initial begin
@@ -83,10 +111,11 @@ module MIPS();
     
     always @(posedge clock_signal) begin
         if (is_j)
-            program_counter = {program_counter[31:28], (immediate_j << 2)};
+            program_counter = {next_pc[31:28], (immediate_j << 2)};
+        else if (take_branch)
+            program_counter = next_pc + (sign_extended_immediate_i << 2);
         else
-            program_counter = program_counter + 32'd4;
-        
+            program_counter = next_pc;
     end
     
 endmodule

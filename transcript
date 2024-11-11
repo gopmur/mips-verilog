@@ -2,11 +2,15 @@
 # Compile of alu.v was successful.
 # Compile of memory.v was successful.
 # Compile of instruction_decoder.v was successful.
-# Compile of mips.v was successful.
+# Compile of mips.v failed with 2 errors.
 # Compile of clock.v was successful.
 # Compile of instruction_memory.v was successful.
-# Compile of control_unit.v was successful.
-# 8 compiles, 0 failed with no errors.
+# Compile of control_unit.v failed with 4 errors.
+# 8 compiles, 2 failed with 6 errors.
+# Error opening /home/ali/Documents/fum/architecture-lab/mips/(vlog-13069) /home/ali/Documents/fum/architecture-lab/mips/mips.v
+# Path name '/home/ali/Documents/fum/architecture-lab/mips/(vlog-13069) /home/ali/Documents/fum/architecture-lab/mips/mips.v' doesn't exist.
+# Error opening /home/ali/Documents/fum/architecture-lab/mips/(vlog-13069) /home/ali/Documents/fum/architecture-lab/mips/mips.v
+# Path name '/home/ali/Documents/fum/architecture-lab/mips/(vlog-13069) /home/ali/Documents/fum/architecture-lab/mips/mips.v' doesn't exist.
 # Compile of register_file.v was successful.
 # Compile of alu.v was successful.
 # Compile of memory.v was successful.
@@ -14,8 +18,8 @@
 # Compile of mips.v failed with 1 errors.
 # Compile of clock.v was successful.
 # Compile of instruction_memory.v was successful.
-# Compile of control_unit.v was successful.
-# 8 compiles, 1 failed with 1 error.
+# Compile of control_unit.v failed with 4 errors.
+# 8 compiles, 2 failed with 5 errors.
 # Compile of register_file.v was successful.
 # Compile of alu.v was successful.
 # Compile of memory.v was successful.
@@ -23,9 +27,17 @@
 # Compile of mips.v was successful.
 # Compile of clock.v was successful.
 # Compile of instruction_memory.v was successful.
-# Compile of control_unit.v was successful.
-# 8 compiles, 0 failed with no errors.
-# Load canceled
+# Compile of control_unit.v failed with 4 errors.
+# 8 compiles, 1 failed with 4 errors.
+# Compile of register_file.v was successful.
+# Compile of alu.v was successful.
+# Compile of memory.v was successful.
+# Compile of instruction_decoder.v was successful.
+# Compile of mips.v was successful.
+# Compile of clock.v was successful.
+# Compile of instruction_memory.v was successful.
+# Compile of control_unit.v failed with 3 errors.
+# 8 compiles, 1 failed with 3 errors.
 # Compile of register_file.v was successful.
 # Compile of alu.v was successful.
 # Compile of memory.v was successful.

@@ -1,15 +1,19 @@
-module Control_unit(is_r,
+module Control_unit(is_nop,
+                    is_r,
                     is_i,
                     is_j,
                     opcode,
                     func,
                     alu_op,
+                    is_branch,
+                    is_branch_z,
                     reg_write);
     
     `include "function_encodings.v"
     `include "alu_operation_encodings.v"
     `include "instruction_opcodes.v"
     
+    input is_nop;
     input is_r;
     input is_i;
     input is_j;
@@ -18,14 +22,28 @@ module Control_unit(is_r,
     
     output [3:0] alu_op;
     output reg_write;
+    output is_branch;
+    output is_branch_z;
     
-    assign reg_write = !(opcode == OPCODE_J);
+    assign is_branch   = opcode == OPCODE_BEQ || opcode == OPCODE_BNE;
+    assign is_branch_z = opcode == OPCODE_BGTZ || opcode == OPCODE_BLEZ;
+    
+    // disable resgister write if
+    assign reg_write = 
+    !(
+    is_nop ||
+    opcode == OPCODE_J ||
+    opcode == OPCODE_BEQ ||
+    opcode == OPCODE_BNE ||
+    opcode == OPCODE_BGTZ ||
+    opcode == OPCODE_BLEZ
+    );
     
     assign alu_op = 
     opcode == OPCODE_J ? ALU_OP_ADD :
     opcode == OPCODE_JAL ? ALU_OP_ADD :
-    opcode == OPCODE_BEQ ? ALU_OP_ADD :
-    opcode == OPCODE_BNE ? ALU_OP_ADD :
+    opcode == OPCODE_BEQ ? ALU_OP_SUB :
+    opcode == OPCODE_BNE ? ALU_OP_SUB :
     opcode == OPCODE_BLEZ ? ALU_OP_ADD :
     opcode == OPCODE_BGTZ ? ALU_OP_ADD :
     opcode == OPCODE_ADDI ? ALU_OP_ADD :
