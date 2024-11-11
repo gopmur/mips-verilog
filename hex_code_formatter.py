@@ -18,6 +18,7 @@ if __name__ == "__main__":
     instruction = line.strip()
     if len(instruction) != 8:
       print("Invalid format")
+      print(instruction)
       exit(1)
     formatted_instructions.append(" ".join([instruction[2*i] + instruction[2*i + 1] for i in range(4)]))
   

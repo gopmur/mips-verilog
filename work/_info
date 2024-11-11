@@ -10,7 +10,7 @@ z2
 cModel Technology
 d/home/ali
 vALU
-Z0 !s110 1731076855
+Z0 !s110 1731313046
 !i10b 1
 !s100 `zfC7OD63n?P[YI9EAG370
 Z1 !s11b Dg1SIo80bB@j0V0VzS_@n1
@@ -21,13 +21,13 @@ w1731076854
 Z4 8/home/ali/Documents/fum/architecture-lab/mips/alu.v
 Z5 F/home/ali/Documents/fum/architecture-lab/mips/alu.v
 Z6 Falu_operation_encodings.v
-!i122 305
+!i122 384
 L0 2 36
 Z7 OV;L;2020.1;71
 r1
 !s85 0
 31
-Z8 !s108 1731076855.000000
+Z8 !s108 1731313046.000000
 Z9 !s107 alu_operation_encodings.v|/home/ali/Documents/fum/architecture-lab/mips/alu.v|
 Z10 !s90 -reportprogress|300|-work|work|-stats=none|/home/ali/Documents/fum/architecture-lab/mips/alu.v|
 !i113 1
@@ -93,7 +93,7 @@ R3
 w1730832567
 R14
 R15
-!i122 309
+!i122 388
 L0 3 10
 R7
 r1
@@ -107,21 +107,21 @@ R11
 R12
 n@clock
 vControl_unit
-!s110 1731076856
+R0
 !i10b 1
-!s100 TEg0];JGYKnd6gSiGBWYD3
+!s100 R:QMz35A3Ya3iOoGSeAmI0
 R1
-IQScVZ=MK[18fGI]L:QJ3F3
+I?E;T<=f0WmOh=@h=MX@331
 R2
 R3
-w1731076766
+w1731311876
 8/home/ali/Documents/fum/architecture-lab/mips/control_unit.v
 F/home/ali/Documents/fum/architecture-lab/mips/control_unit.v
 Ffunction_encodings.v
 R6
 Z18 Finstruction_opcodes.v
-!i122 311
-L0 1 134
+!i122 390
+L0 1 136
 R7
 r1
 !s85 0
@@ -145,7 +145,7 @@ w1731076051
 8/home/ali/Documents/fum/architecture-lab/mips/instruction_decoder.v
 F/home/ali/Documents/fum/architecture-lab/mips/instruction_decoder.v
 R18
-!i122 307
+!i122 386
 L0 1 90
 R7
 r1
@@ -169,7 +169,7 @@ R3
 w1730830340
 8/home/ali/Documents/fum/architecture-lab/mips/instruction_memory.v
 F/home/ali/Documents/fum/architecture-lab/mips/instruction_memory.v
-!i122 310
+!i122 389
 L0 1 16
 R7
 r1
@@ -190,10 +190,10 @@ R1
 I]S_2VCVPGDOJ8ldog7>z12
 R2
 R3
-w1730830448
+w1731310457
 Z19 8/home/ali/Documents/fum/architecture-lab/mips/memory.v
 Z20 F/home/ali/Documents/fum/architecture-lab/mips/memory.v
-!i122 306
+!i122 385
 L0 1 29
 R7
 r1
@@ -233,16 +233,16 @@ n@memory_tb
 vMIPS
 R0
 !i10b 1
-!s100 ]k:zn>nYgTI>UPOL?]zGl2
+!s100 Di:^Dc4coY6k]U9ebh:Vf0
 R1
-IGR4HWEgTJ@VS89Q>oC2VD3
+Ihh@>VVN]D2@KLCZ5cIWTa2
 R2
 R3
-w1731076471
+w1731313012
 8/home/ali/Documents/fum/architecture-lab/mips/mips.v
 F/home/ali/Documents/fum/architecture-lab/mips/mips.v
-!i122 308
-L0 3 84
+!i122 387
+L0 3 90
 R7
 r1
 !s85 0
@@ -265,7 +265,7 @@ R3
 w1731074038
 Z23 8/home/ali/Documents/fum/architecture-lab/mips/register_file.v
 Z24 F/home/ali/Documents/fum/architecture-lab/mips/register_file.v
-!i122 304
+!i122 383
 L0 3 35
 R7
 r1
