@@ -27,6 +27,7 @@ module MIPS();
     wire take_branch;
     wire is_branch;
     wire is_branch_z;
+    wire is_jr;
     
     wire [31:0] register_out1;
     wire [31:0] register_out2;
@@ -72,8 +73,8 @@ module MIPS();
     Register_file register_file(
     .read_register1(s_reg),
     .read_register2(t_reg),
-    .write_register(is_i ? t_reg : d_reg),
-    .write_data(alu_out),
+    .write_register(is_j ? 5'd31 : is_i ? t_reg : d_reg),
+    .write_data(is_j ? program_counter + 4 : alu_out),
     .reg_write(reg_write),
     .read_data1(register_out1),
     .read_data2(register_out2),
@@ -112,6 +113,8 @@ module MIPS();
     always @(posedge clock_signal) begin
         if (is_j)
             program_counter = {next_pc[31:28], (immediate_j << 2)};
+        else if (is_jr)
+            program_counter = register_out1;
         else if (take_branch)
             program_counter = next_pc + (sign_extended_immediate_i << 2);
         else

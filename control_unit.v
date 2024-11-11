@@ -7,6 +7,7 @@ module Control_unit(is_nop,
                     alu_op,
                     is_branch,
                     is_branch_z,
+                    is_jr,
                     reg_write);
     
     `include "function_encodings.v"
@@ -24,9 +25,11 @@ module Control_unit(is_nop,
     output reg_write;
     output is_branch;
     output is_branch_z;
+    output is_jr;
     
     assign is_branch   = opcode == OPCODE_BEQ || opcode == OPCODE_BNE;
     assign is_branch_z = opcode == OPCODE_BGTZ || opcode == OPCODE_BLEZ;
+    assign is_jr       = opcode == OPCODE_R_TYPE && func == FUNC_JR;
     
     // disable resgister write if
     assign reg_write = 
@@ -36,7 +39,8 @@ module Control_unit(is_nop,
     opcode == OPCODE_BEQ ||
     opcode == OPCODE_BNE ||
     opcode == OPCODE_BGTZ ||
-    opcode == OPCODE_BLEZ
+    opcode == OPCODE_BLEZ ||
+    opcode == OPCODE_R_TYPE && func == FUNC_JR
     );
     
     assign alu_op = 
