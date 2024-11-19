@@ -19,6 +19,7 @@ module MIPS;
   wire [3:0] alu_op;
 
   wire [31:0] alu_out;
+  wire [31:0] alu_out_hi;
   wire alu_zero;
   wire alu_neg;
   wire take_branch;
@@ -32,6 +33,7 @@ module MIPS;
   wire is_branch_z;
   wire is_jr;
   wire reg_write;
+  wire special_reg_write;
   wire [1:0] write_register_src;
   wire [1:0] pc_src;
 
@@ -40,6 +42,10 @@ module MIPS;
   wire [31:0] next_pc = program_counter + 32'd4;
 
   assign is_nop = instruction_bus == 32'b0;
+
+  // special registers
+  reg [31:0] reg_lo;
+  reg [31:0] reg_hi;
 
   Clock clock (.clock_signal(clock_signal));
 
@@ -72,6 +78,7 @@ module MIPS;
       .func(func),
       .alu_op(alu_op),
       .reg_write(reg_write),
+      .special_reg_write(special_reg_write),
       .is_branch(is_branch),
       .is_branch_z(is_branch_z),
       .write_register_src(write_register_src),
@@ -109,6 +116,7 @@ module MIPS;
       .in2 (alu_in2),
       .op  (alu_op),
       .out (alu_out),
+      .out_hi(alu_out_hi),
       .zero(alu_zero),
       .neg (alu_neg)
   );
@@ -125,6 +133,11 @@ module MIPS;
   end
 
   always @(posedge clock_signal) begin
+    if (special_reg_write) begin
+      reg_lo = alu_out;
+      reg_hi = alu_out_hi;
+    end
+
     case (pc_src)
       PC_SRC_IMMEDIATE_J: program_counter = {next_pc[31:28], (immediate_j << 2)};
       PC_SRC_IMMEDIATE_I_IF_TAKE_BRANCH: begin

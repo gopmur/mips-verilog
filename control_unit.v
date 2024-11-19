@@ -1,65 +1,83 @@
-module Control_unit(is_nop,
-                    is_r,
-                    is_i,
-                    is_j,
-                    opcode,
-                    func,
-                    alu_op,
-                    is_branch,
-                    is_branch_z,
-                    is_jr,
-                    write_register_src,
-                    pc_src,
-                    reg_write);
-    
-    `include "function_encodings.v"
-    `include "alu_operation_encodings.v"
-    `include "instruction_opcodes.v"
-    `include "control_signals.v"
-    
-    input is_nop;
-    input is_r;
-    input is_i;
-    input is_j;
-    input [5:0] opcode;
-    input [5:0] func;
-    
-    output [3:0] alu_op;
-    output reg_write;
-    output is_branch;
-    output is_branch_z;
-    output is_jr;
-    output [1:0] write_register_src;
-    output [1:0] pc_src;
-    
-    assign is_branch   = opcode == OPCODE_BEQ || opcode == OPCODE_BNE;
-    assign is_branch_z = opcode == OPCODE_BGTZ || opcode == OPCODE_BLEZ;
-    assign is_jr       = opcode == OPCODE_R_TYPE && func == FUNC_JR;
-    
-    assign pc_src = 
+module Control_unit (
+    is_nop,
+    is_r,
+    is_i,
+    is_j,
+    opcode,
+    func,
+    alu_op,
+    is_branch,
+    is_branch_z,
+    is_jr,
+    write_register_src,
+    pc_src,
+    reg_write,
+    special_reg_write
+);
+
+  `include "function_encodings.v"
+  `include "alu_operation_encodings.v"
+  `include "instruction_opcodes.v"
+  `include "control_signals.v"
+
+  input is_nop;
+  input is_r;
+  input is_i;
+  input is_j;
+  input [5:0] opcode;
+  input [5:0] func;
+
+  output [3:0] alu_op;
+  output reg_write;
+  output special_reg_write;
+  output is_branch;
+  output is_branch_z;
+  output is_jr;
+  output [1:0] write_register_src;
+  output [1:0] pc_src;
+
+  assign is_branch = opcode == OPCODE_BEQ || opcode == OPCODE_BNE;
+  assign is_branch_z = opcode == OPCODE_BGTZ || opcode == OPCODE_BLEZ;
+  assign is_jr = opcode == OPCODE_R_TYPE && func == FUNC_JR;
+
+  assign pc_src =
     is_j ? PC_SRC_IMMEDIATE_J :
     is_jr ? PC_SRC_REG_OUT_1 :
     is_branch || is_branch_z ? PC_SRC_IMMEDIATE_I_IF_TAKE_BRANCH :
     PC_SRC_NEXT_PC;
 
-    assign write_register_src = 
+  assign write_register_src =
     is_j ? WRITE_REGISTER_SRC_LINK_REG :
     is_i ? WRITE_REGISTER_SRC_T_REG :
     WRITE_REGISTER_SRC_D_REG;
-    
-    // disable resgister write if
-    assign reg_write = 
-    !(
+
+  // disable resgister write if
+  assign reg_write =
+  !(
     is_nop ||
     opcode == OPCODE_J ||
     opcode == OPCODE_BEQ ||
     opcode == OPCODE_BNE ||
     opcode == OPCODE_BGTZ ||
     opcode == OPCODE_BLEZ ||
-    opcode == OPCODE_R_TYPE && func == FUNC_JR
-    );
-    
-    assign alu_op = 
+    opcode == OPCODE_R_TYPE && (
+      func == FUNC_JR ||
+      func == FUNC_MULT ||
+      func == FUNC_MULTU ||
+      func == FUNC_DIV ||
+      func == FUNC_DIVU
+    )
+  );
+
+  assign special_reg_write =
+  opcode == OPCODE_R_TYPE && (
+    func == FUNC_MULT ||
+    func == FUNC_MULTU ||
+    func == FUNC_DIV ||
+    func == FUNC_DIVU
+  );
+
+  assign alu_op =
     opcode == OPCODE_J ? ALU_OP_ADD :
     opcode == OPCODE_JAL ? ALU_OP_ADD :
     opcode == OPCODE_BEQ ? ALU_OP_SUB :
@@ -96,10 +114,10 @@ module Control_unit(is_nop,
     func == FUNC_MTHI ? ALU_OP_ADD :
     func == FUNC_MFLO ? ALU_OP_ADD :
     func == FUNC_MTLO ? ALU_OP_ADD :
-    func == FUNC_MULT ? ALU_OP_MUL :
-    func == FUNC_MULTU ? ALU_OP_MUL :
+    func == FUNC_MULT ? ALU_OP_MULT :
+    func == FUNC_MULTU ? ALU_OP_MULTU :
     func == FUNC_DIV ? ALU_OP_DIV :
-    func == FUNC_DIVU ? ALU_OP_DIV :
+    func == FUNC_DIVU ? ALU_OP_DIVU :
     func == FUNC_ADD ? ALU_OP_ADD :
     func == FUNC_ADDU ? ALU_OP_ADD :
     func == FUNC_SUB ? ALU_OP_SUB :
