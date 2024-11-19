@@ -9,6 +9,7 @@ module Control_unit(is_nop,
                     is_branch_z,
                     is_jr,
                     write_register_src,
+                    pc_src,
                     reg_write);
     
     `include "function_encodings.v"
@@ -28,12 +29,19 @@ module Control_unit(is_nop,
     output is_branch;
     output is_branch_z;
     output is_jr;
-    output [2:0] write_register_src;
+    output [1:0] write_register_src;
+    output [1:0] pc_src;
     
     assign is_branch   = opcode == OPCODE_BEQ || opcode == OPCODE_BNE;
     assign is_branch_z = opcode == OPCODE_BGTZ || opcode == OPCODE_BLEZ;
     assign is_jr       = opcode == OPCODE_R_TYPE && func == FUNC_JR;
     
+    assign pc_src = 
+    is_j ? PC_SRC_IMMEDIATE_J :
+    is_jr ? PC_SRC_REG_OUT_1 :
+    is_branch || is_branch_z ? PC_SRC_IMMEDIATE_I_IF_TAKE_BRANCH :
+    PC_SRC_NEXT_PC;
+
     assign write_register_src = 
     is_j ? WRITE_REGISTER_SRC_LINK_REG :
     is_i ? WRITE_REGISTER_SRC_T_REG :

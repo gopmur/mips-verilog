@@ -1,137 +1,140 @@
-`timescale 1ns/1ps
+`timescale 1ns / 1ps
 
-module MIPS();
+module MIPS;
 
-    `include "control_signals.v"
+  `include "control_signals.v"
 
-    reg [31:0] program_counter;
-    wire [31:0] instruction_bus;
-    wire clock_signal;
-    
-    wire [4:0] s_reg;
-    wire [4:0] t_reg;
-    wire [4:0] d_reg;
-    wire [4:0] shift_amount;
-    wire [15:0] immediate_i;
-    wire [25:0] immediate_j;
-    wire [5:0] func;
-    wire [5:0] opcode;
-    wire [3:0] alu_op;
-    
-    wire [31:0] alu_out;
-    wire alu_zero;
-    wire alu_neg;
-    wire take_branch;
-    
-    // control signals
-    wire is_r;
-    wire is_i;
-    wire is_j;
-    wire is_nop;
-    wire is_branch;
-    wire is_branch_z;
-    wire is_jr;
-    wire reg_write;
-    wire [2:0] write_register_src;
-    
+  reg [31:0] program_counter;
+  wire [31:0] instruction_bus;
+  wire clock_signal;
 
-    wire [31:0] register_out1;
-    wire [31:0] register_out2;
-    wire [31:0] next_pc = program_counter + 32'd4;
-    
-    assign is_nop = instruction_bus == 32'b0;
+  wire [4:0] s_reg;
+  wire [4:0] t_reg;
+  wire [4:0] d_reg;
+  wire [4:0] shift_amount;
+  wire [15:0] immediate_i;
+  wire [25:0] immediate_j;
+  wire [5:0] func;
+  wire [5:0] opcode;
+  wire [3:0] alu_op;
 
-    Clock clock(.clock_signal(clock_signal));
-    
-    Instruction_memory instruction_memory(
-    .address(program_counter),
-    .data_out(instruction_bus)
-    );
-    
-    Instruction_decoder instruction_decoder(
-    .instruction(instruction_bus),
-    .is_r(is_r),
-    .is_i(is_i),
-    .is_j(is_j),
-    .s_reg(s_reg),
-    .t_reg(t_reg),
-    .d_reg(d_reg),
-    .shift_amount(shift_amount),
-    .immediate_i(immediate_i),
-    .immediate_j(immediate_j),
-    .func(func),
-    .opcode(opcode)
-    );
-    
-    Control_unit control_unit(
-    .is_nop(is_nop),
-    .is_r(is_r),
-    .is_i(is_i),
-    .is_j(is_j),
-    .opcode(opcode),
-    .func(func),
-    .alu_op(alu_op),
-    .reg_write(reg_write),
-    .is_branch(is_branch),
-    .is_branch_z(is_branch_z),
-    .write_register_src(write_register_src)
-    );
-    
-    wire [5:0] write_register_in = 
+  wire [31:0] alu_out;
+  wire alu_zero;
+  wire alu_neg;
+  wire take_branch;
+
+  // control signals
+  wire is_r;
+  wire is_i;
+  wire is_j;
+  wire is_nop;
+  wire is_branch;
+  wire is_branch_z;
+  wire is_jr;
+  wire reg_write;
+  wire [1:0] write_register_src;
+  wire [1:0] pc_src;
+
+  wire [31:0] register_out1;
+  wire [31:0] register_out2;
+  wire [31:0] next_pc = program_counter + 32'd4;
+
+  assign is_nop = instruction_bus == 32'b0;
+
+  Clock clock (.clock_signal(clock_signal));
+
+  Instruction_memory instruction_memory (
+      .address (program_counter),
+      .data_out(instruction_bus)
+  );
+
+  Instruction_decoder instruction_decoder (
+      .instruction(instruction_bus),
+      .is_r(is_r),
+      .is_i(is_i),
+      .is_j(is_j),
+      .s_reg(s_reg),
+      .t_reg(t_reg),
+      .d_reg(d_reg),
+      .shift_amount(shift_amount),
+      .immediate_i(immediate_i),
+      .immediate_j(immediate_j),
+      .func(func),
+      .opcode(opcode)
+  );
+
+  Control_unit control_unit (
+      .is_nop(is_nop),
+      .is_r(is_r),
+      .is_i(is_i),
+      .is_j(is_j),
+      .opcode(opcode),
+      .func(func),
+      .alu_op(alu_op),
+      .reg_write(reg_write),
+      .is_branch(is_branch),
+      .is_branch_z(is_branch_z),
+      .write_register_src(write_register_src),
+      .pc_src(pc_src)
+  );
+
+  wire [5:0] write_register_in =
     write_register_src == WRITE_REGISTER_SRC_LINK_REG ? 5'd31 :
     write_register_src == WRITE_REGISTER_SRC_T_REG ? t_reg :
     write_register_src == WRITE_REGISTER_SRC_D_REG ? d_reg :
-    0; 
+    0;
 
-    Register_file register_file(
-    .read_register1(s_reg),
-    .read_register2(t_reg),
-    .write_register(write_register_in),
-    .write_data(is_j ? program_counter + 4 : alu_out),
-    .reg_write(reg_write),
-    .read_data1(register_out1),
-    .read_data2(register_out2),
-    .clk(clock_signal)
-    );
-    
-    wire [31:0] sign_extended_immediate_i = {{16{immediate_i[15]}}, immediate_i};
+  Register_file register_file (
+      .read_register1(s_reg),
+      .read_register2(t_reg),
+      .write_register(write_register_in),
+      .write_data(is_j ? program_counter + 4 : alu_out),
+      .reg_write(reg_write),
+      .read_data1(register_out1),
+      .read_data2(register_out2),
+      .clk(clock_signal)
+  );
 
-    wire [31:0] alu_in2 = 
-    is_branch_z ? 1'b0 :
-    is_branch ? register_out2 :
-    is_i ? sign_extended_immediate_i : 
-    register_out2;
+  wire [31:0] sign_extended_immediate_i = {{16{immediate_i[15]}}, immediate_i};
 
-    ALU alu(
-    // this is always s reg
-    .in1(register_out1),
-    .in2(alu_in2),
-    .op(alu_op),
-    .out(alu_out),
-    .zero(alu_zero),
-    .neg(alu_neg)
-    );
-    
-    Branch_control_unit branch_control_unit(
-    .opcode(opcode),
-    .zero(alu_zero),
-    .neg(alu_neg),
-    .take_branch(take_branch)
-    );
-    
-    initial begin
-        program_counter = 0;
-    end
-    
-    always @(posedge clock_signal) begin
-        if (is_j)
-            program_counter = {next_pc[31:28], (immediate_j << 2)};
-        else if (is_jr)
-            program_counter = register_out1;
-        else if (take_branch)
-            program_counter = next_pc + (sign_extended_immediate_i << 2);
-        else
-            program_counter = next_pc;
-    end
-    
+  wire [31:0] alu_in2 =
+  is_branch_z ? 1'b0 :
+  is_branch ? register_out2 :
+  is_i ? sign_extended_immediate_i :
+  register_out2;
+
+  ALU alu (
+      // this is always s reg
+      .in1 (register_out1),
+      .in2 (alu_in2),
+      .op  (alu_op),
+      .out (alu_out),
+      .zero(alu_zero),
+      .neg (alu_neg)
+  );
+
+  Branch_control_unit branch_control_unit (
+      .opcode(opcode),
+      .zero(alu_zero),
+      .neg(alu_neg),
+      .take_branch(take_branch)
+  );
+
+  initial begin
+    program_counter = 0;
+  end
+
+  always @(posedge clock_signal) begin
+    case (pc_src)
+      PC_SRC_IMMEDIATE_J: program_counter = {next_pc[31:28], (immediate_j << 2)};
+      PC_SRC_IMMEDIATE_I_IF_TAKE_BRANCH: begin
+        if (take_branch) program_counter = next_pc + (sign_extended_immediate_i << 2);
+        else program_counter = next_pc;
+      end
+      PC_SRC_REG_OUT_1: program_counter = register_out1;
+      PC_SRC_NEXT_PC: program_counter = next_pc;
+      default: program_counter = next_pc;
+    endcase
+  end
+
 endmodule
