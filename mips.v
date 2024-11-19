@@ -1,14 +1,13 @@
 `timescale 1ns/1ps
 
 module MIPS();
-    
+
+    `include "control_signals.v"
+
     reg [31:0] program_counter;
     wire [31:0] instruction_bus;
     wire clock_signal;
     
-    wire is_r;
-    wire is_i;
-    wire is_j;
     wire [4:0] s_reg;
     wire [4:0] t_reg;
     wire [4:0] d_reg;
@@ -18,17 +17,24 @@ module MIPS();
     wire [5:0] func;
     wire [5:0] opcode;
     wire [3:0] alu_op;
-    wire reg_write;
-    wire is_nop;
     
     wire [31:0] alu_out;
     wire alu_zero;
     wire alu_neg;
     wire take_branch;
+    
+    // control signals
+    wire is_r;
+    wire is_i;
+    wire is_j;
+    wire is_nop;
     wire is_branch;
     wire is_branch_z;
     wire is_jr;
+    wire reg_write;
+    wire [2:0] write_register_src;
     
+
     wire [31:0] register_out1;
     wire [31:0] register_out2;
     wire [31:0] next_pc = program_counter + 32'd4;
@@ -67,13 +73,20 @@ module MIPS();
     .alu_op(alu_op),
     .reg_write(reg_write),
     .is_branch(is_branch),
-    .is_branch_z(is_branch_z)
+    .is_branch_z(is_branch_z),
+    .write_register_src(write_register_src)
     );
     
+    wire [5:0] write_register_in = 
+    write_register_src == WRITE_REGISTER_SRC_LINK_REG ? 5'd31 :
+    write_register_src == WRITE_REGISTER_SRC_T_REG ? t_reg :
+    write_register_src == WRITE_REGISTER_SRC_D_REG ? d_reg :
+    0; 
+
     Register_file register_file(
     .read_register1(s_reg),
     .read_register2(t_reg),
-    .write_register(is_j ? 5'd31 : is_i ? t_reg : d_reg),
+    .write_register(write_register_in),
     .write_data(is_j ? program_counter + 4 : alu_out),
     .reg_write(reg_write),
     .read_data1(register_out1),

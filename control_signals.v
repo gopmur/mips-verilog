@@ -1,0 +1,3 @@
+parameter WRITE_REGISTER_SRC_LINK_REG = 2'd0;
+parameter WRITE_REGISTER_SRC_T_REG = 2'd1;
+parameter WRITE_REGISTER_SRC_D_REG = 2'd2;
