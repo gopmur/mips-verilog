@@ -37,10 +37,14 @@ module MIPS;
   wire [1:0] write_register_src;
   wire [1:0] alu_write_data_src;
   wire [1:0] pc_src;
+  wire mem_write;
+  wire mem_read;
 
   wire [31:0] register_out1;
   wire [31:0] register_out2;
   wire [31:0] next_pc = program_counter + 32'd4;
+
+  wire [31:0] memory_out;
 
   assign is_nop = instruction_bus == 32'b0;
 
@@ -84,7 +88,9 @@ module MIPS;
       .is_branch_z(is_branch_z),
       .write_register_src(write_register_src),
       .alu_write_data_src(alu_write_data_src),
-      .pc_src(pc_src)
+      .pc_src(pc_src),
+      .mem_write(mem_write),
+      .mem_read(mem_read)
   );
 
   wire [5:0] alu_write_register_in =
@@ -135,6 +141,14 @@ module MIPS;
       .zero(alu_zero),
       .neg(alu_neg),
       .take_branch(take_branch)
+  );
+
+  Memory memory (
+      .address(alu_out),
+      .data_in(register_out2),
+      .read(mem_read),
+      .write(mem_write),
+      .data_out(memory_out)
   );
 
   initial begin

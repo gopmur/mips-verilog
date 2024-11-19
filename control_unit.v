@@ -13,7 +13,9 @@ module Control_unit (
     pc_src,
     reg_write,
     alu_write_data_src,
-    special_reg_write
+    special_reg_write,
+    mem_write,
+    mem_read
 );
 
   `include "function_encodings.v"
@@ -37,6 +39,20 @@ module Control_unit (
   output [1:0] write_register_src;
   output [1:0] pc_src;
   output [1:0] alu_write_data_src;
+  output mem_read;
+  output mem_write;
+
+  assign mem_read =
+    opcode == OPCODE_LB ||
+    opcode == OPCODE_LBU ||
+    opcode == OPCODE_LH ||
+    opcode == OPCODE_LHU ||
+    opcode == OPCODE_LW;
+
+  assign mem_write =
+    opcode == OPCODE_SB ||
+    opcode == OPCODE_SH ||
+    opcode == OPCODE_SW;
 
   assign is_branch = opcode == OPCODE_BEQ || opcode == OPCODE_BNE;
   assign is_branch_z = opcode == OPCODE_BGTZ || opcode == OPCODE_BLEZ;

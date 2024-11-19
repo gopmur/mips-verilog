@@ -1,5 +1,6 @@
 module Memory #(
-    parameter SIZE = 1024
+    parameter SIZE   = 1024,
+    parameter OFFSET = 'h2000
 ) (
     address,
     data_in,
@@ -16,10 +17,20 @@ module Memory #(
 
   reg [7:0] mem_cel[0:(SIZE - 1)];
 
-  assign data_out = read ? {mem_cel[address], mem_cel[address + 1], mem_cel[address + 2], mem_cel[address + 3]} : 32'bz;
+  assign data_out = read && address[1:0] == 2'b0 ? {
+    mem_cel[address - OFFSET],
+    mem_cel[address + 1 - OFFSET],
+    mem_cel[address + 2 - OFFSET],
+    mem_cel[address + 3 - OFFSET]
+  } : 32'bz;
 
   always @(posedge write) begin
-    {mem_cel[address], mem_cel[address+1], mem_cel[address+2], mem_cel[address+3]} = data_in;
+    {
+      mem_cel[address - OFFSET],
+      mem_cel[address + 1 - OFFSET],
+      mem_cel[address + 2 - OFFSET],
+      mem_cel[address + 3 - OFFSET]
+    } = data_in;
   end
 
 endmodule

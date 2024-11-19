@@ -15,7 +15,7 @@ module Instruction_memory #(
   };
 
   initial begin
-    $readmemh("mult_div_test.mem", mem_cell);
+    $readmemh("mem_test.mem", mem_cell);
   end
 
 endmodule
