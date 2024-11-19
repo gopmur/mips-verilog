@@ -35,6 +35,7 @@ module MIPS;
   wire reg_write;
   wire special_reg_write;
   wire [1:0] write_register_src;
+  wire [1:0] alu_write_data_src;
   wire [1:0] pc_src;
 
   wire [31:0] register_out1;
@@ -82,20 +83,28 @@ module MIPS;
       .is_branch(is_branch),
       .is_branch_z(is_branch_z),
       .write_register_src(write_register_src),
+      .alu_write_data_src(alu_write_data_src),
       .pc_src(pc_src)
   );
 
-  wire [5:0] write_register_in =
+  wire [5:0] alu_write_register_in =
     write_register_src == WRITE_REGISTER_SRC_LINK_REG ? 5'd31 :
     write_register_src == WRITE_REGISTER_SRC_T_REG ? t_reg :
     write_register_src == WRITE_REGISTER_SRC_D_REG ? d_reg :
     0;
 
+  wire [31:0] alu_write_data_in =
+    alu_write_data_src == ALU_WRITE_DATA_SRC_HI ? reg_hi :
+    alu_write_data_src == ALU_WRITE_DATA_SRC_LO ? reg_lo :
+    alu_write_data_src == ALU_WRITE_DATA_SRC_NEXT_PC ? next_pc :
+    alu_write_data_src == ALU_WRITE_DATA_SRC_ALU_OUT ? alu_out :
+    alu_out;
+
   Register_file register_file (
       .read_register1(s_reg),
       .read_register2(t_reg),
-      .write_register(write_register_in),
-      .write_data(is_j ? program_counter + 4 : alu_out),
+      .write_register(alu_write_register_in),
+      .write_data(alu_write_data_in),
       .reg_write(reg_write),
       .read_data1(register_out1),
       .read_data2(register_out2),
@@ -112,13 +121,13 @@ module MIPS;
 
   ALU alu (
       // this is always s reg
-      .in1 (register_out1),
-      .in2 (alu_in2),
-      .op  (alu_op),
-      .out (alu_out),
+      .in1(register_out1),
+      .in2(alu_in2),
+      .op(alu_op),
+      .out(alu_out),
       .out_hi(alu_out_hi),
       .zero(alu_zero),
-      .neg (alu_neg)
+      .neg(alu_neg)
   );
 
   Branch_control_unit branch_control_unit (

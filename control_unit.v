@@ -12,6 +12,7 @@ module Control_unit (
     write_register_src,
     pc_src,
     reg_write,
+    alu_write_data_src,
     special_reg_write
 );
 
@@ -35,6 +36,7 @@ module Control_unit (
   output is_jr;
   output [1:0] write_register_src;
   output [1:0] pc_src;
+  output [1:0] alu_write_data_src;
 
   assign is_branch = opcode == OPCODE_BEQ || opcode == OPCODE_BNE;
   assign is_branch_z = opcode == OPCODE_BGTZ || opcode == OPCODE_BLEZ;
@@ -77,6 +79,12 @@ module Control_unit (
     func == FUNC_DIVU
   );
 
+  assign alu_write_data_src =
+    opcode == OPCODE_JAL || (opcode == OPCODE_R_TYPE && func == FUNC_JALR) ? ALU_WRITE_DATA_SRC_NEXT_PC :
+    opcode == OPCODE_R_TYPE && func == FUNC_MFHI ? ALU_WRITE_DATA_SRC_HI :
+    opcode == OPCODE_R_TYPE && func == FUNC_MFLO ? ALU_WRITE_DATA_SRC_LO :
+    ALU_WRITE_DATA_SRC_ALU_OUT;
+
   assign alu_op =
     opcode == OPCODE_J ? ALU_OP_ADD :
     opcode == OPCODE_JAL ? ALU_OP_ADD :
@@ -109,7 +117,7 @@ module Control_unit (
     func == FUNC_SRLV ? ALU_OP_SRL :
     func == FUNC_SRAV ? ALU_OP_SRA :
     func == FUNC_JR ? ALU_OP_ADD :
-    func == FUNC_JAL ? ALU_OP_ADD :
+    func == FUNC_JALR ? ALU_OP_ADD :
     func == FUNC_MFHI ? ALU_OP_ADD :
     func == FUNC_MTHI ? ALU_OP_ADD :
     func == FUNC_MFLO ? ALU_OP_ADD :
