@@ -1,23 +1,4 @@
-/home/ali/Documents/fum/architecture-lab/mips/instruction_memory.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/instruction_memory.v
-Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
--- Compiling module Instruction_memory
-
-Top level modules:
-	Instruction_memory
-
-} {} {}} /home/ali/Documents/fum/architecture-lab/mips/alu.v {2 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/alu.v
-Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
--- Compiling module ALU
-** Warning: /home/ali/Documents/fum/architecture-lab/mips/alu.v(22): (vlog-2608) Keyword "unsigned" not allowed here in Verilog 2001.
-** Warning: /home/ali/Documents/fum/architecture-lab/mips/alu.v(23): (vlog-2608) Keyword "unsigned" not allowed here in Verilog 2001.
-** Warning: /home/ali/Documents/fum/architecture-lab/mips/alu.v(26): (vlog-2608) Keyword "unsigned" not allowed here in Verilog 2001.
-** Warning: /home/ali/Documents/fum/architecture-lab/mips/alu.v(28): (vlog-2608) Keyword "unsigned" not allowed here in Verilog 2001.
-** Warning: /home/ali/Documents/fum/architecture-lab/mips/alu.v(30): (vlog-2608) Keyword "unsigned" not allowed here in Verilog 2001.
-
-Top level modules:
-	ALU
-
-} {} {}} /home/ali/Documents/fum/architecture-lab/mips/instruction_decoder.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/instruction_decoder.v
+/home/ali/Documents/fum/architecture-lab/mips/instruction_decoder.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/instruction_decoder.v
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
 -- Compiling module Instruction_decoder
 
@@ -31,26 +12,12 @@ Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 
 Top level modules:
 	Clock
 
-} {} {}} /home/ali/Documents/fum/architecture-lab/mips/control_unit.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/control_unit.v
-Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
--- Compiling module Control_unit
-
-Top level modules:
-	Control_unit
-
 } {} {}} /home/ali/Documents/fum/architecture-lab/mips/register_file.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/register_file.v
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
 -- Compiling module Register_file
 
 Top level modules:
 	Register_file
-
-} {} {}} /home/ali/Documents/fum/architecture-lab/mips/mips.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/mips.v
-Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
--- Compiling module MIPS
-
-Top level modules:
-	MIPS
 
 } {} {}} /home/ali/Documents/fum/architecture-lab/mips/branch_control_unit.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/branch_control_unit.v
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020

@@ -50,6 +50,8 @@ module ALU (
     op == ALU_OP_SLL ? in1 << in2 :
     op == ALU_OP_SRA ? in1 >> in2 :
     op == ALU_OP_SRL ? in1 >>> in2 :
+    op == ALU_OP_LT ? in1 < in2 :
+    op == ALU_OP_LTU ? u_in1 < u_in2 :
     32'b0;
 
   assign out_hi =

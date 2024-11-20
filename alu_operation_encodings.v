@@ -11,3 +11,5 @@ parameter ALU_OP_SRA = 4'd9;
 parameter ALU_OP_AND = 4'd10;
 parameter ALU_OP_MULTU = 4'd11;
 parameter ALU_OP_DIVU = 4'd12;
+parameter ALU_OP_LT = 4'd13;
+parameter ALU_OP_LTU = 4'd14;

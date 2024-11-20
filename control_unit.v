@@ -118,8 +118,8 @@ module Control_unit (
     opcode == OPCODE_BGTZ ? ALU_OP_ADD :
     opcode == OPCODE_ADDI ? ALU_OP_ADD :
     opcode == OPCODE_ADDIU ? ALU_OP_ADD :
-    opcode == OPCODE_SLTI ? ALU_OP_SUB :
-    opcode == OPCODE_SLTIU ? ALU_OP_SUB :
+    opcode == OPCODE_SLTI ? ALU_OP_LT :
+    opcode == OPCODE_SLTIU ? ALU_OP_LTU :
     opcode == OPCODE_ANDI ? ALU_OP_AND :
     opcode == OPCODE_ORI ? ALU_OP_OR :
     opcode == OPCODE_XORI ? ALU_OP_XOR :
@@ -158,7 +158,7 @@ module Control_unit (
     func == FUNC_OR ? ALU_OP_OR :
     func == FUNC_XOR ? ALU_OP_XOR :
     func == FUNC_NOR ? ALU_OP_NOR :
-    func == FUNC_SLT ? ALU_OP_SUB :
-    func == FUNC_SLTU ? ALU_OP_SUB :
+    func == FUNC_SLT ? ALU_OP_LT :
+    func == FUNC_SLTU ? ALU_OP_LTU :
     ALU_OP_ADD;
 endmodule
