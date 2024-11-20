@@ -20,3 +20,11 @@ parameter REG_WRITE_DATA_SRC_SE_HALF_WORD_MEMORY_OUT = 3'd6;
 parameter MEM_MODE_WORD = 2'd0;
 parameter MEM_MODE_HALF_WORD = 2'd1;
 parameter MEM_MODE_BYTE = 2'd2;
+
+parameter ALU_SRC_1_REG_OUT_1 = 1'd0;
+parameter ALU_SRC_1_SHIFT_AMOUNT = 1'd1;
+
+parameter ALU_SRC_2_ZERO = 2'd0;
+parameter ALU_SRC_2_REG_OUT_2 = 2'd1;
+parameter ALU_SRC_2_SE_IMMEDIATE_I = 2'd2;
+parameter ALU_SRC_2_SHIFTED_IMMEDIATE_I = 2'd3;

@@ -40,6 +40,8 @@ module MIPS;
   wire mem_write;
   wire mem_read;
   wire [1:0] mem_mode;
+  wire alu_src_1;
+  wire [1:0] alu_src_2;
 
   wire [31:0] register_out1;
   wire [31:0] register_out2;
@@ -92,7 +94,9 @@ module MIPS;
       .pc_src(pc_src),
       .mem_write(mem_write),
       .mem_read(mem_read),
-      .mem_mode(mem_mode)
+      .mem_mode(mem_mode),
+      .alu_src_1(alu_src_1),
+      .alu_src_2(alu_src_2)
   );
 
   wire [5:0] reg_write_register_in =
@@ -126,16 +130,22 @@ module MIPS;
   );
 
   wire [31:0] sign_extended_immediate_i = {{16{immediate_i[15]}}, immediate_i};
+  wire [31:0] shifted_immediate_i = immediate_i << 16;
 
   wire [31:0] alu_in2 =
-  is_branch_z ? 1'b0 :
-  is_branch ? register_out2 :
-  is_i ? sign_extended_immediate_i :
-  register_out2;
+    alu_src_2 == ALU_SRC_2_SE_IMMEDIATE_I ? sign_extended_immediate_i :
+    alu_src_2 == ALU_SRC_2_SHIFTED_IMMEDIATE_I ? shifted_immediate_i :
+    alu_src_2 == ALU_SRC_2_ZERO ? 32'd0 :
+    alu_src_2 == ALU_SRC_2_REG_OUT_2 ? register_out2 :
+    register_out2;
+
+  wire [31:0] alu_in1 =
+    alu_src_1 == ALU_SRC_1_REG_OUT_1 ? register_out1 :
+    alu_src_1 == ALU_SRC_1_SHIFT_AMOUNT ? shift_amount :
+    register_out1;
 
   ALU alu (
-      // this is always s reg
-      .in1(register_out1),
+      .in1(alu_in1),
       .in2(alu_in2),
       .op(alu_op),
       .out(alu_out),

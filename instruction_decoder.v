@@ -38,7 +38,7 @@ module Instruction_decoder (
   assign immediate_j = instruction[25:0];
 
   assign is_r = opcode == OPCODE_R_TYPE;
-  assign is_i = 
+  assign is_i =
     opcode == OPCODE_BEQ ||
     opcode == OPCODE_BNE ||
     opcode == OPCODE_BLEZ ||
@@ -50,8 +50,7 @@ module Instruction_decoder (
     opcode == OPCODE_ANDI ||
     opcode == OPCODE_ORI ||
     opcode == OPCODE_XORI ||
-    opcode == OPCODE_LLO ||
-    opcode == OPCODE_LHI ||
+    opcode == OPCODE_LUI ||
     opcode == OPCODE_LB ||
     opcode == OPCODE_LH ||
     opcode == OPCODE_LW ||

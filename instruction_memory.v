@@ -18,7 +18,7 @@ module Instruction_memory #(
   };
 
   initial begin
-    $readmemh("slt_test.mem", mem_cell);
+    $readmemh("shift_test.mem", mem_cell);
   end
 
 endmodule

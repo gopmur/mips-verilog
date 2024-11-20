@@ -16,7 +16,9 @@ module Control_unit (
     special_reg_write,
     mem_write,
     mem_read,
-    mem_mode
+    mem_mode,
+    alu_src_1,
+    alu_src_2
 );
 
   `include "function_encodings.v"
@@ -43,6 +45,8 @@ module Control_unit (
   output mem_read;
   output mem_write;
   output [1:0] mem_mode;
+  output alu_src_1;
+  output [1:0] alu_src_2;
 
   assign mem_mode =
     opcode == OPCODE_LW || opcode == OPCODE_SW ? MEM_MODE_WORD :
@@ -56,6 +60,20 @@ module Control_unit (
     opcode == OPCODE_LH ||
     opcode == OPCODE_LHU ||
     opcode == OPCODE_LW;
+
+  assign alu_src_1 =
+    opcode == OPCODE_R_TYPE && (
+      func == FUNC_SLL ||
+      func == FUNC_SRL ||
+      func == FUNC_SRA
+    ) ? ALU_SRC_1_SHIFT_AMOUNT : ALU_SRC_1_REG_OUT_1;
+
+  assign alu_src_2 =
+    is_branch_z ? ALU_SRC_2_ZERO :
+    is_branch ? ALU_SRC_2_REG_OUT_2 :
+    opcode == OPCODE_LUI ? ALU_SRC_2_SHIFTED_IMMEDIATE_I :
+    is_i ? ALU_SRC_2_SE_IMMEDIATE_I :
+    ALU_SRC_2_REG_OUT_2;
 
   assign mem_write = opcode == OPCODE_SB || opcode == OPCODE_SH || opcode == OPCODE_SW;
 
@@ -83,6 +101,9 @@ module Control_unit (
     opcode == OPCODE_BNE ||
     opcode == OPCODE_BGTZ ||
     opcode == OPCODE_BLEZ ||
+    opcode == OPCODE_SW ||
+    opcode == OPCODE_SB ||
+    opcode == OPCODE_SH ||
     opcode == OPCODE_R_TYPE && (
       func == FUNC_JR ||
       func == FUNC_MULT ||
@@ -123,8 +144,7 @@ module Control_unit (
     opcode == OPCODE_ANDI ? ALU_OP_AND :
     opcode == OPCODE_ORI ? ALU_OP_OR :
     opcode == OPCODE_XORI ? ALU_OP_XOR :
-    opcode == OPCODE_LLO ? ALU_OP_ADD :
-    opcode == OPCODE_LHI ? ALU_OP_ADD :
+    opcode == OPCODE_LUI ? ALU_OP_ADD :
     opcode == OPCODE_TRAP ? ALU_OP_ADD :
     opcode == OPCODE_LB ? ALU_OP_ADD :
     opcode == OPCODE_LH ? ALU_OP_ADD :
