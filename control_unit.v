@@ -12,7 +12,7 @@ module Control_unit (
     write_register_src,
     pc_src,
     reg_write,
-    alu_write_data_src,
+    reg_write_data_src,
     special_reg_write,
     mem_write,
     mem_read,
@@ -39,7 +39,7 @@ module Control_unit (
   output is_jr;
   output [1:0] write_register_src;
   output [1:0] pc_src;
-  output [1:0] alu_write_data_src;
+  output [2:0] reg_write_data_src;
   output mem_read;
   output mem_write;
   output [1:0] mem_mode;
@@ -57,14 +57,11 @@ module Control_unit (
     opcode == OPCODE_LHU ||
     opcode == OPCODE_LW;
 
-  assign mem_write =
-    opcode == OPCODE_SB ||
-    opcode == OPCODE_SH ||
-    opcode == OPCODE_SW;
+  assign mem_write = opcode == OPCODE_SB || opcode == OPCODE_SH || opcode == OPCODE_SW;
 
   assign is_branch = opcode == OPCODE_BEQ || opcode == OPCODE_BNE;
   assign is_branch_z = opcode == OPCODE_BGTZ || opcode == OPCODE_BLEZ;
-  assign is_jr = opcode == OPCODE_R_TYPE && func == FUNC_JR;
+  assign is_jr = opcode == OPCODE_R_TYPE && (func == FUNC_JR || func == FUNC_JALR);
 
   assign pc_src =
     is_j ? PC_SRC_IMMEDIATE_J :
@@ -73,7 +70,7 @@ module Control_unit (
     PC_SRC_NEXT_PC;
 
   assign write_register_src =
-    is_j ? WRITE_REGISTER_SRC_LINK_REG :
+    opcode == OPCODE_JAL || (opcode == OPCODE_R_TYPE && func == FUNC_JALR) ? WRITE_REGISTER_SRC_LINK_REG :
     is_i ? WRITE_REGISTER_SRC_T_REG :
     WRITE_REGISTER_SRC_D_REG;
 
@@ -103,11 +100,14 @@ module Control_unit (
     func == FUNC_DIVU
   );
 
-  assign alu_write_data_src =
-    opcode == OPCODE_JAL || (opcode == OPCODE_R_TYPE && func == FUNC_JALR) ? ALU_WRITE_DATA_SRC_NEXT_PC :
-    opcode == OPCODE_R_TYPE && func == FUNC_MFHI ? ALU_WRITE_DATA_SRC_HI :
-    opcode == OPCODE_R_TYPE && func == FUNC_MFLO ? ALU_WRITE_DATA_SRC_LO :
-    ALU_WRITE_DATA_SRC_ALU_OUT;
+  assign reg_write_data_src =
+    opcode == OPCODE_JAL || (opcode == OPCODE_R_TYPE && func == FUNC_JALR) ? REG_WRITE_DATA_SRC_NEXT_PC :
+    opcode == OPCODE_R_TYPE && func == FUNC_MFHI ? REG_WRITE_DATA_SRC_HI :
+    opcode == OPCODE_R_TYPE && func == FUNC_MFLO ? REG_WRITE_DATA_SRC_LO :
+    opcode == OPCODE_LW || opcode == OPCODE_LHU || opcode == OPCODE_LBU ? REG_WRITE_DATA_SRC_MEMORY_OUT :
+    opcode == OPCODE_LH ? REG_WRITE_DATA_SRC_SE_HALF_WORD_MEMORY_OUT :
+    opcode == OPCODE_LB ? REG_WRITE_DATA_SRC_SE_BYTE_MEMORY_OUT :
+    REG_WRITE_DATA_SRC_ALU_OUT;
 
   assign alu_op =
     opcode == OPCODE_J ? ALU_OP_ADD :

@@ -30,10 +30,11 @@ module Memory #(
     } : 32'bz;
   wire [31:0] data_out_half_word =
     read && address[0] == 1'b0 ? {
+      16'b0,
       mem_cell[address + 1 - OFFSET],
       mem_cell[address - OFFSET]
     } : 32'bz;
-  wire [31:0] data_out_byte = read ? mem_cell[address-OFFSET] : 32'bz;
+  wire [31:0] data_out_byte = read ? {24'b0, mem_cell[address-OFFSET]} : 32'bz;
 
   assign data_out =
     mode == MEM_MODE_WORD ? data_out_word :
@@ -52,10 +53,7 @@ module Memory #(
         } = data_in;
       end
       MEM_MODE_HALF_WORD: begin
-        {
-          mem_cell[address + 1 - OFFSET],
-          mem_cell[address - OFFSET]
-        } = data_in;
+        {mem_cell[address+1-OFFSET], mem_cell[address-OFFSET]} = data_in;
       end
       MEM_MODE_BYTE: begin
         mem_cell[address-OFFSET] = data_in;

@@ -35,7 +35,7 @@ module MIPS;
   wire reg_write;
   wire special_reg_write;
   wire [1:0] write_register_src;
-  wire [1:0] alu_write_data_src;
+  wire [2:0] reg_write_data_src;
   wire [1:0] pc_src;
   wire mem_write;
   wire mem_read;
@@ -88,31 +88,37 @@ module MIPS;
       .is_branch(is_branch),
       .is_branch_z(is_branch_z),
       .write_register_src(write_register_src),
-      .alu_write_data_src(alu_write_data_src),
+      .reg_write_data_src(reg_write_data_src),
       .pc_src(pc_src),
       .mem_write(mem_write),
       .mem_read(mem_read),
       .mem_mode(mem_mode)
   );
 
-  wire [5:0] alu_write_register_in =
+  wire [5:0] reg_write_register_in =
     write_register_src == WRITE_REGISTER_SRC_LINK_REG ? 5'd31 :
     write_register_src == WRITE_REGISTER_SRC_T_REG ? t_reg :
     write_register_src == WRITE_REGISTER_SRC_D_REG ? d_reg :
     0;
 
-  wire [31:0] alu_write_data_in =
-    alu_write_data_src == ALU_WRITE_DATA_SRC_HI ? reg_hi :
-    alu_write_data_src == ALU_WRITE_DATA_SRC_LO ? reg_lo :
-    alu_write_data_src == ALU_WRITE_DATA_SRC_NEXT_PC ? next_pc :
-    alu_write_data_src == ALU_WRITE_DATA_SRC_ALU_OUT ? alu_out :
+  wire [31:0] memory_out_half_word = {{16{memory_out[15]}}, memory_out[15:0]};
+  wire [31:0] memory_out_byte = {{24{memory_out[7]}}, memory_out[7:0]};
+
+  wire [31:0] reg_write_data_in =
+    reg_write_data_src == REG_WRITE_DATA_SRC_HI ? reg_hi :
+    reg_write_data_src == REG_WRITE_DATA_SRC_LO ? reg_lo :
+    reg_write_data_src == REG_WRITE_DATA_SRC_NEXT_PC ? next_pc :
+    reg_write_data_src == REG_WRITE_DATA_SRC_ALU_OUT ? alu_out :
+    reg_write_data_src == REG_WRITE_DATA_SRC_MEMORY_OUT ? memory_out :
+    reg_write_data_src == REG_WRITE_DATA_SRC_SE_BYTE_MEMORY_OUT ? memory_out_byte :
+    reg_write_data_src == REG_WRITE_DATA_SRC_SE_HALF_WORD_MEMORY_OUT ? memory_out_half_word :
     alu_out;
 
   Register_file register_file (
       .read_register1(s_reg),
       .read_register2(t_reg),
-      .write_register(alu_write_register_in),
-      .write_data(alu_write_data_in),
+      .write_register(reg_write_register_in),
+      .write_data(reg_write_data_in),
       .reg_write(reg_write),
       .read_data1(register_out1),
       .read_data2(register_out2),

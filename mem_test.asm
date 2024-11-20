@@ -3,11 +3,11 @@ loop:
     multu   $2,         $2
     mflo    $3
     multu   $3,         $3
-		mflo    $3
+    mflo    $3
     multu   $3,         $3
-		mflo    $3
+    mflo    $3
     multu   $3,         $3
-		mflo    $3
+    mflo    $3
     li      $4,         3
     divu    $2,         $4
     mfhi    $4
@@ -36,7 +36,22 @@ label_word:
 label_end:
     subi    $2,         $2,         1
     bnez    $2,         loop
-
+    lw      $2,         0x2000($0)
+    lw      $3,         0x2004($0)
+    lh      $4,         0x2006($0)
+    lh      $5,         0x2008($0)
+    lb      $5,         0x2014($0)
+    lb      $6,         0x2015($0)
+    lb      $7,         0x2016($0)
+    lb      $8,         0x2017($0)
+    lh      $9,         0x2014($0)
+    lh      $10,        0x2016($0)
+    lhu     $11,        0x2014($0)
+    lhu     $12,        0x2016($0)
+    lbu     $13,        0x2014($0)
+    lbu     $14,        0x2015($0)
+    lbu     $15,        0x2016($0)
+    lbu     $16,        0x2017($0)
 end:
     nop
     j       end
