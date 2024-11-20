@@ -42,26 +42,28 @@ module Memory #(
     mode == MEM_MODE_BYTE ? data_out_byte :
     32'bz;
 
-  always @(posedge write) begin
-    case (mode)
-      MEM_MODE_WORD: begin
-        {
+  always @(*) begin
+    if (write) begin
+      case (mode)
+        MEM_MODE_WORD: begin
+          {
           mem_cell[address + 3 - OFFSET],
           mem_cell[address + 2 - OFFSET],
           mem_cell[address + 1 - OFFSET],
           mem_cell[address - OFFSET]
         } = data_in;
-      end
-      MEM_MODE_HALF_WORD: begin
-        {mem_cell[address+1-OFFSET], mem_cell[address-OFFSET]} = data_in;
-      end
-      MEM_MODE_BYTE: begin
-        mem_cell[address-OFFSET] = data_in;
-      end
-      default: begin
-        mem_cell[address-OFFSET] = data_in;
-      end
-    endcase
+        end
+        MEM_MODE_HALF_WORD: begin
+          {mem_cell[address+1-OFFSET], mem_cell[address-OFFSET]} = data_in;
+        end
+        MEM_MODE_BYTE: begin
+          mem_cell[address-OFFSET] = data_in;
+        end
+        default: begin
+          mem_cell[address-OFFSET] = data_in;
+        end
+      endcase
+    end
   end
 
 endmodule

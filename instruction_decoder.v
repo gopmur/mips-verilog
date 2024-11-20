@@ -58,7 +58,8 @@ module Instruction_decoder (
     opcode == OPCODE_LHU ||
     opcode == OPCODE_SB ||
     opcode == OPCODE_SH ||
-    opcode == OPCODE_SW;
+    opcode == OPCODE_SW ||
+    opcode == OPCODE_BZ;
 
   assign is_j = opcode == OPCODE_J || opcode == OPCODE_JAL || opcode == OPCODE_TRAP;
 

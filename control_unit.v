@@ -78,7 +78,7 @@ module Control_unit (
   assign mem_write = opcode == OPCODE_SB || opcode == OPCODE_SH || opcode == OPCODE_SW;
 
   assign is_branch = opcode == OPCODE_BEQ || opcode == OPCODE_BNE;
-  assign is_branch_z = opcode == OPCODE_BGTZ || opcode == OPCODE_BLEZ;
+  assign is_branch_z = opcode == OPCODE_BGTZ || opcode == OPCODE_BLEZ || opcode == OPCODE_BZ;
   assign is_jr = opcode == OPCODE_R_TYPE && (func == FUNC_JR || func == FUNC_JALR);
 
   assign pc_src =
@@ -101,6 +101,7 @@ module Control_unit (
     opcode == OPCODE_BNE ||
     opcode == OPCODE_BGTZ ||
     opcode == OPCODE_BLEZ ||
+    opcode == OPCODE_BZ ||
     opcode == OPCODE_SW ||
     opcode == OPCODE_SB ||
     opcode == OPCODE_SH ||
@@ -135,6 +136,7 @@ module Control_unit (
     opcode == OPCODE_JAL ? ALU_OP_ADD :
     opcode == OPCODE_BEQ ? ALU_OP_SUB :
     opcode == OPCODE_BNE ? ALU_OP_SUB :
+    opcode == OPCODE_BZ ? ALU_OP_ADD :
     opcode == OPCODE_BLEZ ? ALU_OP_ADD :
     opcode == OPCODE_BGTZ ? ALU_OP_ADD :
     opcode == OPCODE_ADDI ? ALU_OP_ADD :

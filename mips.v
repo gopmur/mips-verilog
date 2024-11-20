@@ -158,6 +158,7 @@ module MIPS;
       .opcode(opcode),
       .zero(alu_zero),
       .neg(alu_neg),
+      .branch_type(t_reg),
       .take_branch(take_branch)
   );
 

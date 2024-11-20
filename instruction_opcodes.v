@@ -1,4 +1,5 @@
 parameter OPCODE_R_TYPE = 6'b000000;
+parameter OPCODE_BZ = 6'b000001;
 parameter OPCODE_J = 6'b000010;
 parameter OPCODE_JAL = 6'b000011;
 parameter OPCODE_BEQ = 6'b000100;
