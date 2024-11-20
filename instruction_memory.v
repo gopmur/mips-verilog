@@ -11,7 +11,10 @@ module Instruction_memory #(
   reg [7:0] mem_cell[0:(SIZE - 1)];
 
   assign data_out = {
-    mem_cell[address], mem_cell[address+1], mem_cell[address+2], mem_cell[address+3]
+    mem_cell[address],
+    mem_cell[address + 1],
+    mem_cell[address + 2],
+    mem_cell[address + 3]
   };
 
   initial begin

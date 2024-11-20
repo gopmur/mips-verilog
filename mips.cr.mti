@@ -24,13 +24,6 @@ Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 
 Top level modules:
 	Instruction_decoder
 
-} {} {}} /home/ali/Documents/fum/architecture-lab/mips/control_unit.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/control_unit.v
-Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
--- Compiling module Control_unit
-
-Top level modules:
-	Control_unit
-
 } {} {}} /home/ali/Documents/fum/architecture-lab/mips/clock.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/clock.v
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
 -- Compiling module Clock
@@ -44,6 +37,13 @@ Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 
 
 Top level modules:
 	Register_file
+
+} {} {}} /home/ali/Documents/fum/architecture-lab/mips/control_unit.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/control_unit.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module Control_unit
+
+Top level modules:
+	Control_unit
 
 } {} {}} /home/ali/Documents/fum/architecture-lab/mips/mips.v {1 {vlog -work work -stats=none /home/ali/Documents/fum/architecture-lab/mips/mips.v
 Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020

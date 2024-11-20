@@ -14,3 +14,6 @@ parameter ALU_WRITE_DATA_SRC_ALU_OUT = 2'd1;
 parameter ALU_WRITE_DATA_SRC_LO = 2'd2;
 parameter ALU_WRITE_DATA_SRC_HI = 2'd3;
 
+parameter MEM_MODE_WORD = 2'd0;
+parameter MEM_MODE_HALF_WORD = 2'd1;
+parameter MEM_MODE_BYTE = 2'd2;

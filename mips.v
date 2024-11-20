@@ -39,6 +39,7 @@ module MIPS;
   wire [1:0] pc_src;
   wire mem_write;
   wire mem_read;
+  wire [1:0] mem_mode;
 
   wire [31:0] register_out1;
   wire [31:0] register_out2;
@@ -90,7 +91,8 @@ module MIPS;
       .alu_write_data_src(alu_write_data_src),
       .pc_src(pc_src),
       .mem_write(mem_write),
-      .mem_read(mem_read)
+      .mem_read(mem_read),
+      .mem_mode(mem_mode)
   );
 
   wire [5:0] alu_write_register_in =
@@ -148,7 +150,8 @@ module MIPS;
       .data_in(register_out2),
       .read(mem_read),
       .write(mem_write),
-      .data_out(memory_out)
+      .data_out(memory_out),
+      .mode(mem_mode)
   );
 
   initial begin

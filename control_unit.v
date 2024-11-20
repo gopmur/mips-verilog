@@ -15,7 +15,8 @@ module Control_unit (
     alu_write_data_src,
     special_reg_write,
     mem_write,
-    mem_read
+    mem_read,
+    mem_mode
 );
 
   `include "function_encodings.v"
@@ -41,6 +42,13 @@ module Control_unit (
   output [1:0] alu_write_data_src;
   output mem_read;
   output mem_write;
+  output [1:0] mem_mode;
+
+  assign mem_mode =
+    opcode == OPCODE_LW || opcode == OPCODE_SW ? MEM_MODE_WORD :
+    opcode == OPCODE_LH || opcode == OPCODE_LHU || opcode == OPCODE_SH ? MEM_MODE_HALF_WORD :
+    opcode == OPCODE_LB || opcode == OPCODE_LBU || opcode == OPCODE_SB ? MEM_MODE_BYTE :
+    MEM_MODE_BYTE;
 
   assign mem_read =
     opcode == OPCODE_LB ||
