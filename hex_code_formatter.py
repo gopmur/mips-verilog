@@ -2,9 +2,10 @@ import sys
 
 if __name__ == "__main__":
   arguments = sys.argv
-  if len(arguments) != 2:
+  if len(arguments) != 3:
     print("Incorrect number of arguments")
     exit(1)
+  path_to_target = arguments[2]
   path_to_code = arguments[1]
   try:
     code_file = open(path_to_code)
@@ -23,7 +24,7 @@ if __name__ == "__main__":
     formatted_instructions.append(" ".join([instruction[2*i] + instruction[2*i + 1] for i in range(4)]))
   
   code_file.close()
-  code_file = open(path_to_code, "tw")  
+  code_file = open(path_to_target, "w+")  
   
   for formatted_instruction in formatted_instructions:
     code_file.write(formatted_instruction + "\n")

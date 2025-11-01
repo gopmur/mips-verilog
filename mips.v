@@ -55,10 +55,13 @@ module MIPS;
   reg [31:0] reg_lo;
   reg [31:0] reg_hi;
 
-  Clock clock (.clock_signal(clock_signal));
+  wire clock_signal_raw;
+
+  Clock clock (.clock_signal(clock_signal_raw));
+  ClockDivider clock_divider(.clk_in(clock_signal_raw), .clk_out(clock_signal));
 
   Instruction_memory instruction_memory (
-      .address (program_counter),
+      .address_in(program_counter),
       .data_out(instruction_bus)
   );
 

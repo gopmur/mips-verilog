@@ -1,76 +1,32 @@
-        li $sp, 0x2400 
-        li $fp, 0x2400 
-        jal main 
-end: 
-        nop 
-        j end
-fib:
-        addiu   $sp,$sp,-40
-        sw      $31,36($sp)
-        sw      $fp,32($sp)
-        sw      $16,28($sp)
-        move    $fp,$sp
-        sw      $4,40($fp)
-        lw      $2,40($fp)
-        nop
-        beq     $2,$0,$L2
-        nop
+j main
 
-        lw      $3,40($fp)
-        li      $2,1                        # 0x1
-        bne     $3,$2,$L3
-        nop
+fibonacci:
+    	li   $t0, 0      # First Fibonacci number (Fib(0))
+    	li   $t1, 1      # Second Fibonacci number (Fib(1))
+    	move $t2, $a0    # Copy input n to $t2
 
-$L2:
-        li      $2,1                        # 0x1
-        b       $L4
-        nop
+    	blez $t2, fib_end    # If n <= 0, return Fib(0) = 0
+    	beq  $t2, 1, fib_end # If n == 1, return Fib(1) = 1
 
-$L3:
-        lw      $2,40($fp)
-        nop
-        addiu   $2,$2,-1
-        move    $4,$2
-        jal     fib
-        nop
+fib_loop:
+    	add  $t3, $t0, $t1   # Calculate next Fibonacci number: Fib(n) = Fib(n-1) + Fib(n-2)
+    	move $t0, $t1        # Update Fib(n-2) = Fib(n-1)
+    	move $t1, $t3        # Update Fib(n-1) = Fib(n)
+    	sub  $t2, $t2, 1     # Decrement n
+    	bgtz $t2, fib_loop   # Repeat until n > 1
 
-        move    $16,$2
-        lw      $2,40($fp)
-        nop
-        addiu   $2,$2,-2
-        move    $4,$2
-        jal     fib
-        nop
-
-        addu    $2,$16,$2
-$L4:
-        move    $sp,$fp
-        lw      $31,36($sp)
-        lw      $fp,32($sp)
-        lw      $16,28($sp)
-        addiu   $sp,$sp,40
-        jr      $31
-        nop
+fib_end:
+   	move $v0, $t1        # Store result in $v0
+    	jr   $ra             # Return to caller
 
 main:
-        addiu   $sp,$sp,-40
-        sw      $31,36($sp)
-        sw      $fp,32($sp)
-        move    $fp,$sp
-        li      $2,8192           # 0x2000
-        sw      $2,24($fp)
-        li      $4,10                        # 0x1
-        jal     fib
-        nop
+    	li   $a0, 7          # Example input: Calculate Fib(7)
+    	jal  fibonacci       # Call the Fibonacci function
+    	sw   $v0, 0x2000($zero)
 
-        move    $3,$2
-        lw      $2,24($fp)
-        nop
-        sw      $3,0($2)
-        move    $2,$0
-        move    $sp,$fp
-        lw      $31,36($sp)
-        lw      $fp,32($sp)
-        addiu   $sp,$sp,40
-        jr      $31
-        nop
+    # Result is now in $v0
+    # End program
+
+end: 
+	nop
+	j end
