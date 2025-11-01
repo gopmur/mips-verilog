@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module Register_file (
+module RegisterFile (
     read_register1,
     read_register2,
     write_register,

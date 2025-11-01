@@ -1,3 +1,30 @@
 {
-  "cSpell.enabled": true
+  "cSpell.enabled": true,
+  "cSpell.words": [
+    "ADDI",
+    "ADDIU",
+    "ADDU",
+    "ANDI",
+    "BGTZ",
+    "BLEZ",
+    "DIVU",
+    "endcase",
+    "fffa",
+    "JALR",
+    "MFHI",
+    "MFLO",
+    "MTHI",
+    "MTLO",
+    "MULT",
+    "MULTU",
+    "posedge",
+    "SLLV",
+    "SLTI",
+    "SLTIU",
+    "SLTU",
+    "SRAV",
+    "SRLV",
+    "SUBU",
+    "XORI"
+  ]
 }

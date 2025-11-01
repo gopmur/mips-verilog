@@ -1,4 +1,4 @@
-module Instruction_decoder (
+module InstructionDecoder (
     instruction,
     is_r,
     is_i,

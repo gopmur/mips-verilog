@@ -1,0 +1,15 @@
+parameter reg [3:0] ALU_OP_ADD = 4'd0;
+parameter reg [3:0] ALU_OP_SUB = 4'd1;
+parameter reg [3:0] ALU_OP_MULT = 4'd2;
+parameter reg [3:0] ALU_OP_DIV = 4'd3;
+parameter reg [3:0] ALU_OP_NOR = 4'd4;
+parameter reg [3:0] ALU_OP_OR = 4'd5;
+parameter reg [3:0] ALU_OP_XOR = 4'd6;
+parameter reg [3:0] ALU_OP_SLL = 4'd7;
+parameter reg [3:0] ALU_OP_SRL = 4'd8;
+parameter reg [3:0] ALU_OP_SRA = 4'd9;
+parameter reg [3:0] ALU_OP_AND = 4'd10;
+parameter reg [3:0] ALU_OP_MULTU = 4'd11;
+parameter reg [3:0] ALU_OP_DIVU = 4'd12;
+parameter reg [3:0] ALU_OP_LT = 4'd13;
+parameter reg [3:0] ALU_OP_LTU = 4'd14;

@@ -1,4 +1,4 @@
-module Control_unit (
+module ControlUnit (
     is_nop,
     is_r,
     is_i,
@@ -21,10 +21,10 @@ module Control_unit (
     alu_src_2
 );
 
-  `include "function_encodings.v"
-  `include "alu_operation_encodings.v"
-  `include "instruction_opcodes.v"
-  `include "control_signals.v"
+  `include "FunctionEncodings.v"
+  `include "AluOperationEncodings.v"
+  `include "InstructionOpcodes.v"
+  `include "ControlSignals.v"
 
   input is_nop;
   input is_r;

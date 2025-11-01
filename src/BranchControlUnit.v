@@ -1,4 +1,10 @@
-module Branch_control_unit(opcode, zero, neg, branch_type, take_branch);
+module BranchControlUnit (
+    opcode,
+    zero,
+    neg,
+    branch_type,
+    take_branch
+);
   `include "instruction_opcodes.v"
 
   input [5:0] opcode;
@@ -7,8 +13,8 @@ module Branch_control_unit(opcode, zero, neg, branch_type, take_branch);
   input [4:0] branch_type;
   output take_branch;
 
-  parameter BRANCH_LTZ = 5'd0;
-  parameter BRANCH_GEZ = 5'd1;
+  parameter reg [4:0] BRANCH_LTZ = 5'd0;
+  parameter reg [4:0] BRANCH_GEZ = 5'd1;
 
   assign take_branch =
   opcode == OPCODE_BEQ ? zero :

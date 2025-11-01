@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-module ALU (
+module Alu (
     in1,
     in2,
     op,
@@ -9,7 +9,7 @@ module ALU (
     out_hi
 );
 
-  `include "alu_operation_encodings.v"
+  `include "AluOperationEncodings.v"
 
   input [31:0] in1;
   input [31:0] in2;

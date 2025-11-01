@@ -1,8 +1,8 @@
 `timescale 1ns / 1ps
 
-module MIPS;
+module Mips;
 
-  `include "control_signals.v"
+  `include "ControlSignals.v"
 
   reg [31:0] program_counter;
   wire [31:0] instruction_bus;
@@ -58,14 +58,17 @@ module MIPS;
   wire clock_signal_raw;
 
   Clock clock (.clock_signal(clock_signal_raw));
-  ClockDivider clock_divider(.clk_in(clock_signal_raw), .clk_out(clock_signal));
-
-  Instruction_memory instruction_memory (
-      .address_in(program_counter),
-      .data_out(instruction_bus)
+  ClockDivider clock_divider (
+      .clk_in (clock_signal_raw),
+      .clk_out(clock_signal)
   );
 
-  Instruction_decoder instruction_decoder (
+  InstructionMemory instruction_memory (
+      .address_in(program_counter),
+      .data_out  (instruction_bus)
+  );
+
+  InstructionDecoder instruction_decoder (
       .instruction(instruction_bus),
       .is_r(is_r),
       .is_i(is_i),
@@ -80,7 +83,7 @@ module MIPS;
       .opcode(opcode)
   );
 
-  Control_unit control_unit (
+  ControlUnit control_unit (
       .is_nop(is_nop),
       .is_r(is_r),
       .is_i(is_i),
@@ -121,7 +124,7 @@ module MIPS;
     reg_write_data_src == REG_WRITE_DATA_SRC_SE_HALF_WORD_MEMORY_OUT ? memory_out_half_word :
     alu_out;
 
-  Register_file register_file (
+  RegisterFile register_file (
       .read_register1(s_reg),
       .read_register2(t_reg),
       .write_register(reg_write_register_in),
@@ -147,7 +150,7 @@ module MIPS;
     alu_src_1 == ALU_SRC_1_SHIFT_AMOUNT ? shift_amount :
     register_out1;
 
-  ALU alu (
+  Alu alu (
       .in1(alu_in1),
       .in2(alu_in2),
       .op(alu_op),
@@ -157,7 +160,7 @@ module MIPS;
       .neg(alu_neg)
   );
 
-  Branch_control_unit branch_control_unit (
+  BranchControlUnit branch_control_unit (
       .opcode(opcode),
       .zero(alu_zero),
       .neg(alu_neg),
